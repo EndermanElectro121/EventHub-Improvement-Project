@@ -5,6 +5,8 @@ import {
   ViewEncapsulation,
   inject
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { PLATFORM_ID} from '@angular/core';
 type RegistrationField = {
   id: string;
   label: string;
@@ -236,7 +238,7 @@ export class App implements OnInit {
   private eventImageFile: File | null = null;
   currentUser: string | null = null;
   currentEmail: string | null = null;
-  private readonly apiBaseUrl = '/api';
+  private readonly apiBaseUrl = 'https://eventhub-backend-1peb.onrender.com/api';
   private readonly publicBaseUrl =
     'https://ll.tailcab179.ts.net';
   private registeredUsers: LocalUser[] = [];
@@ -274,6 +276,7 @@ export class App implements OnInit {
 
   draftPeriod: 'future' | 'past' = 'future';
   draftPriceFilter: 'all' | 'free' | 'paid' = 'all';
+  private readonly platformId = inject(PLATFORM_ID);
   @HostListener('window:scroll')
   onWindowScroll(): void {
     if (this.filtersOpen) {
@@ -501,17 +504,24 @@ export class App implements OnInit {
   }
   ngOnInit(): void {
     console.log('App initialized');
-    this.loadLocalUsers();
-    this.checkEventReminders();
-    setInterval(() => {
-      this.currentSlide =
-        (this.currentSlide + 1) % this.slides.length;
 
-      this.cdr.detectChanges();
-    }, 5000);
-    this.authToken =
-      localStorage.getItem('eventhub-token');
-    void this.openEventFromUrl();
+    this.loadLocalUsers();
+
+    if (isPlatformBrowser(this.platformId)) {
+      this.authToken =
+        localStorage.getItem('eventhub-token');
+
+      this.checkEventReminders();
+
+      setInterval(() => {
+        this.currentSlide =
+          (this.currentSlide + 1) % this.slides.length;
+
+        this.cdr.detectChanges();
+      }, 5000);
+
+      void this.openEventFromUrl();
+    }
   }
   onDateTimeShellClick(event: MouseEvent, inputId: string): void {
   if (!window.matchMedia('(max-width: 768px)').matches) {
@@ -3786,6 +3796,11 @@ export class App implements OnInit {
     this.cdr.detectChanges();
   }
   private loadLocalUsers(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      this.registeredUsers = [];
+      return;
+    }
+
     const data = localStorage.getItem(this.usersStorageKey);
 
     if (!data) {
