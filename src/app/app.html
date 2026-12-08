@@ -1,0 +1,1339 @@
+<header id="authHeader" class="site-header auth-header-unsplash" style="visibility: hidden; display: none;">
+  <h1 class="auth-logo app-logo-clickable"
+      role="button"
+      tabindex="0"
+      (click)="goHome()"
+      (keydown.enter)="goHome()"
+      (keydown.space)="goHome()">
+    EventHub
+  </h1>
+
+  <nav class="auth-nav">
+    <button id="cl" class="btn-inline" type="button" (click)="cl2()">Увійти</button>
+    <button id="cl2" class="btn-outline" type="button" (click)="cl()">Зареєструватися</button>
+  </nav>
+</header>
+
+<header id="publicPosterHeader" class="public-poster-header" style="visibility: hidden; display: none;">
+  <h1 class="public-poster-logo app-logo-clickable" role="button" tabindex="0" (click)="goHome()"
+      (keydown.enter)="goHome()" (keydown.space)="goHome()">EventHub</h1>
+  <button class="public-poster-login-btn" type="button" (click)="cl4()">Увійти</button>
+</header>
+
+<main class="auth-page" id="authPage" style="visibility: hidden; display: none;">
+  <section class="auth-card" id="signupCard">
+    <h1 id="el1" class="auth-title">Створення<br>акаунту</h1>
+    <div id="el2" class="form-group">
+      <label id="el3" for="el4">Ім'я</label>
+      <input id="el4" class="form-input" type="text" placeholder="Введіть своє ім'я" autocomplete="off">
+    </div>
+    <div id="el5" class="form-group">
+      <label id="el7" for="el6">Пошта</label>
+      <input id="el6" class="form-input" type="email" placeholder="example@gmail.com" autocomplete="off">
+    </div>
+    <div id="el9" class="form-group">
+      <label id="el12" for="el8">Пароль</label>
+      <input id="el8" class="form-input" type="password" placeholder="Створіть пароль" autocomplete="new-password">
+    </div>
+    <div id="el13" class="form-group">
+      <label id="el14" for="el10">Повторити пароль</label>
+      <input id="el10" class="form-input" type="password" placeholder="Повторіть пароль" autocomplete="new-password">
+    </div>
+    <button id="el11" class="btn btn-primary" type="button" (click)="cl3()">Створити акаунт</button>
+    <p class="auth-switch">
+      У вас є акаунт?
+      <button class="btn-inline btn-reverse-link" type="button" (click)="cl2()">Увійти</button>
+    </p>
+  </section>
+  <section class="auth-card hidden" id="loginCard">
+    <h1 id="el15" class="auth-title">Увійти</h1>
+    <div id="el16" class="form-group">
+      <label id="el17" for="el18">Пошта</label>
+      <input id="el18" class="form-input" type="email" placeholder="example@gmail.com" autocomplete="off">
+    </div>
+    <div id="el19" class="form-group">
+      <label id="el22" for="el20">Пароль</label>
+      <input id="el20" class="form-input" type="password" placeholder="Введіть свій пароль" autocomplete="off">
+    </div>
+    <button id="el21" class="btn btn-primary" type="button" (click)="loginSubmit()">Увійти</button>
+    <p id="el23" class="auth-switch">
+      Немає акаунту?
+      <button id="el24" class="btn-inline btn-reverse-link" type="button" (click)="cl()">Зареєструватися</button>
+    </p>
+  </section>
+</main>
+<header class="topbar events-topbar" id="topbar" style="visibility: hidden; display: none;">
+  <div class="topbar-left">
+    <h1 id="logo" class="app-logo-clickable" style="color: white" role="button" tabindex="0"
+        (click)="goHomeFromAccount()" (keydown.enter)="goHomeFromAccount()"
+        (keydown.space)="goHomeFromAccount()">
+      EventHub
+    </h1>
+    <nav class="main-nav">
+      <button class="nav-item active" type="button" (click)="openEvents()">Події</button>
+      <button class="nav-item" type="button" (click)="openPoster()">Афіша</button>
+    </nav>
+  </div>
+  <div class="event-search">
+    <svg class="event-search-icon"
+         viewBox="0 0 24 24"
+         aria-hidden="true">
+      <circle cx="11" cy="11" r="7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"></circle>
+      <path d="M16 16l4 4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path>
+    </svg>
+
+    <input type="text"
+           class="event-search-input"
+           placeholder="Пошук заходів..."
+           [value]="eventSearchQuery"
+           (input)="onEventSearch($event)" />
+
+    @if (eventSearchQuery) {
+    <button class="event-search-clear"
+            type="button"
+            aria-label="Очистити пошук"
+            (click)="clearEventSearch()">
+      ×
+    </button>
+    }
+  </div>
+  <div class="topbar-right">
+    <button class="create-top-btn" type="button" (click)="createEvent()">Створити подію</button>
+    <div class="notification-wrapper">
+      <button class="icon-btn-notification-btn"
+              type="button"
+              title="Сповіщення"
+              aria-label="Сповіщення"
+              (click)="toggleNotifications()">
+        <svg class="notification-icon"
+             viewBox="0 0 24 24"
+             aria-hidden="true"
+             focusable="false"
+             xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+          <path d="M10 21h4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round" />
+        </svg>
+        <span class="notification-badge" id="notificationBadge" style="display: none"></span>
+      </button>
+      <div class="notifications-panel" id="notificationsPanel" style="display: none; visibility: hidden;">
+        <div class="notifications-header">
+          <h3>Сповіщення</h3>
+          <button type="button" (click)="markAllNotificationsRead()">Прочитати всі</button>
+        </div>
+        <div class="notifications-list" id="notificationsList"></div>
+      </div>
+    </div>
+    <div class="profile-menu-wrapper">
+      <button class="profile-btn" type="button" (click)="toggleAccountMenu()">🙂</button>
+
+      @if (accountMenuOpen) {
+      <div class="account-menu">
+        <div class="account-menu-header">
+          <div class="account-avatar">🙂</div>
+          <div class="account-user-info">
+            <strong>{{ currentUser }}</strong>
+            <span>{{ currentEmail }}</span>
+          </div>
+        </div>
+
+        <div class="account-menu-divider"></div>
+
+        <button class="account-logout-btn" type="button" (click)="logout()">Вийти</button>
+      </div>
+      }
+    </div>
+  </div>
+</header>
+
+<main class="events-page" id="events-page" style="visibility: hidden; display: none">
+  <div class="content-container">
+
+    <div class="events-header">
+      <h1>Події</h1>
+
+      <div class="events-header-controls">
+        <div class="city-filter">
+          <svg class="city-filter-icon" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor"
+               stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+
+          <input type="text"
+                 placeholder="Введіть місто"
+                 [value]="selectedCityFilter"
+                 (input)="setCityFilter($any($event.target).value)" />
+
+          @if (selectedCityFilter) {
+          <button class="city-filter-clear"
+                  type="button"
+                  aria-label="Очистити місто"
+                  (click)="setCityFilter('')">
+            ×
+          </button>
+          }
+        </div>
+
+        <div class="view-toggle">
+          <button type="button"
+                  class="view-toggle-btn"
+                  aria-label="Відображення списком"
+                  title="Список"
+                  [class.active]="viewMode === 'list'"
+                  [attr.aria-pressed]="viewMode === 'list'"
+                  (click)="setViewMode('list')">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" aria-hidden="true">
+              <path d="M9 6h12M9 12h12M9 18h12"></path>
+              <path d="M3 6h.01M3 12h.01M3 18h.01"></path>
+            </svg>
+          </button>
+
+          <button type="button"
+                  class="view-toggle-btn"
+                  aria-label="Відображення сіткою"
+                  title="Сітка"
+                  [class.active]="viewMode === 'grid'"
+                  [attr.aria-pressed]="viewMode === 'grid'"
+                  (click)="setViewMode('grid')">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+          </button>
+        </div>
+
+        <div class="filter-dropdown-wrap">
+          <button type="button"
+                  class="all-filters-btn"
+                  [class.active]="filtersOpen && filterPage === 'events'"
+                  [attr.aria-expanded]="filtersOpen && filterPage === 'events'"
+                  (click)="openFilters('events')">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M7 12h10M10 18h4"></path>
+              <circle cx="8" cy="6" r="1"></circle>
+              <circle cx="15" cy="12" r="1"></circle>
+              <circle cx="12" cy="18" r="1"></circle>
+            </svg>
+            <span>Всі фільтри</span>
+          </button>
+
+          @if (filtersOpen && filterPage === 'events') {
+          <div class="filter-dropdown">
+            <h3>Всі фільтри</h3>
+
+            <div class="filter-category">
+              <h4>Період</h4>
+
+              <label class="filter-option">
+                <input type="checkbox"
+                       [checked]="draftPeriod === 'future'"
+                       (change)="draftPeriod = 'future'">
+                <span>Майбутні</span>
+              </label>
+
+              <label class="filter-option">
+                <input type="checkbox"
+                       [checked]="draftPeriod === 'past'"
+                       (change)="draftPeriod = 'past'">
+                <span>Минулі</span>
+              </label>
+            </div>
+
+            <div class="filter-category">
+              <h4>Вартість</h4>
+
+              <label class="filter-option">
+                <input type="checkbox"
+                       [checked]="draftPriceFilter === 'all'"
+                       (change)="draftPriceFilter = 'all'">
+                <span>Усі</span>
+              </label>
+
+              <label class="filter-option">
+                <input type="checkbox"
+                       [checked]="draftPriceFilter === 'free'"
+                       (change)="draftPriceFilter = 'free'">
+                <span>Безкоштовні</span>
+              </label>
+
+              <label class="filter-option">
+                <input type="checkbox"
+                       [checked]="draftPriceFilter === 'paid'"
+                       (change)="draftPriceFilter = 'paid'">
+                <span>Платні</span>
+              </label>
+            </div>
+
+            <button type="button"
+                    class="apply-filters-btn"
+                    (click)="applyFilters()">
+              Застосувати фільтри
+            </button>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    @if (filteredEvents.length === 0) {
+    <section class="empty-state">
+      <div class="calendar-empty">
+        <div class="calendar-zero">0</div>
+        <div class="calendar-line"></div>
+        <div class="calendar-grid"><span></span><span></span><span></span><span></span></div>
+      </div>
+
+      @if (selectedEvents === 'future') {
+      <h2>Майбутніх подій немає</h2>
+      <p>У вас немає майбутніх подій. Чому б не створити власну?</p>
+      <button class="create-event-btn" type="button" (click)="createEvent()">Створити подію</button>
+      } @else {
+      <h2>Минулих подій немає</h2>
+      <p>Тут будуть відображатися завершені події.</p>
+      }
+    </section>
+    } @else {
+    <div class="events-list" [class.grid-view]="viewMode === 'grid'"
+         [class.list-view]="viewMode === 'list'">
+      @for (event of filteredEvents; track event.id) {
+      <div class="event-list-row">
+        <div class="event-date-side">
+          <strong>{{ getEventDay(event) }}</strong>
+          <span>{{ getEventWeekday(event) }}</span>
+        </div>
+
+        <div class="event-timeline-line"><span class="event-timeline-dot"></span></div>
+
+        <article class="event-card">
+          <div class="event-card-content">
+            <div class="event-info">
+              <span class="event-info-label">
+                Назва події:
+              </span><span>{{ event.event_name }}</span>
+            </div>
+            <div class="event-info">
+              <span class="event-info-label">
+                Дата початку:
+              </span><span>{{ formatEventDateTime(event.event_start_time, event.timezone) }}</span>
+            </div>
+            <div class="event-info">
+              <span class="event-info-label">
+                Дата завершення:
+              </span><span>{{ formatEventDateTime(event.event_end_time, event.timezone) }}</span>
+            </div>
+            <div class="event-info">
+              <span class="event-info-label">
+                Локація:
+              </span><span>{{ event.location }}</span>
+            </div>
+            <div class="event-info">
+              <span class="event-info-label">
+                Адреса:
+              </span><span>{{ event.address || 'Не вказано' }}</span>
+            </div>
+            <div class="event-info description-info"
+                 [class.description-expanded]="isDescriptionExpanded(event.id)">
+
+              <span class="event-info-label">Опис:</span>
+
+              <span class="description-text">
+                @if (event.description && event.description.length > 180
+                && !isDescriptionExpanded(event.id)) {
+                {{ getShortDescription(event.description) }}...
+                } @else {
+                {{ event.description || 'Без опису' }}
+                }
+              </span>
+
+              @if (event.description && event.description.length > 180) {
+              <button type="button"
+                      class="description-toggle-btn"
+                      (click)="toggleDescription(event.id)">
+                {{ isDescriptionExpanded(event.id) ? 'Згорнути' : 'Показати більше' }}
+              </button>
+              }
+
+            </div>
+
+            <div class="event-info">
+              <span class="event-info-label">Ціна:</span>
+              @if (event.price > 0) {
+              <span>{{ event.price }} {{ event.currency }}</span>
+              } @else {
+              <span>Безкоштовно</span>
+              }
+            </div>
+
+            <div class="event-info">
+              <span class="event-info-label">Місткість:</span>
+              <span>{{ event.capacity !== null ? event.capacity : 'Без обмежень' }}</span>
+            </div>
+
+            <div class="event-info">
+              <span class="event-info-label">Статус:</span>
+              <span>{{ event.published ? 'Опублікована' : 'Не опублікована' }}</span>
+            </div>
+
+            <div class="event-info participants-info">
+              <span class="event-info-label">Учасники:</span>
+              @if (event.capacity !== null) {
+              <span>{{ event.participants }} / {{ event.capacity }}</span>
+              } @else {
+              <span>{{ event.participants }} / ∞</span>
+              }
+            </div>
+
+            <div class="event-card-actions">
+              <button class="registration-settings-btn" type="button"
+                      (click)="openRegistrationSettings(event.id)">
+                Форма реєстрації
+              </button>
+              <button class="registration-settings-btn" type="button"
+                      (click)="openWaitingList(event.id)">
+                Список очікування
+                @if (getWaitingListCount(event.id) > 0) { ({{ getWaitingListCount(event.id) }}) }
+              </button>
+              <button class="registration-settings-btn" type="button" (click)="openParticipants(event.id)">
+                Учасники
+                @if (getParticipantsCount(event.id) > 0) { ({{ getParticipantsCount(event.id) }}) }
+              </button>
+
+              <button class="registration-settings-btn reviews-module-btn" type="button"
+                      (click)="openReviewsModule(event.id)">
+                Модуль відгуків
+              </button>
+
+              @if (event.published) {
+              <button class="registration-settings-btn" type="button"
+                      (click)="copyEventLink(event.id)">
+                Копіювати посилання
+              </button>
+              }
+
+              <div class="event-manage-dropdown">
+                <button class="event-manage-btn"
+                        type="button"
+                        aria-haspopup="menu"
+                        [attr.aria-expanded]="manageMenuEventId === event.id"
+                        (click)="toggleManageMenu(event.id, $event)">
+                  <span class="event-manage-label">Керувати подією</span>
+                  <span class="event-manage-arrow"
+                        [class.open]="manageMenuEventId === event.id"
+                        aria-hidden="true">
+                  </span>
+                </button>
+
+                @if (manageMenuEventId === event.id) {
+                <div class="event-manage-menu" role="menu">
+                  <button type="button" role="menuitem"
+                          (click)="handleManageAction('publish', event.id, $event)">
+                    Publish
+                  </button>
+                  <button type="button" role="menuitem"
+                          (click)="handleManageAction('edit', event.id, $event)">
+                    Edit
+                  </button>
+                  <button type="button" role="menuitem"
+                          (click)="handleManageAction('delete', event.id, $event)">
+                    Delete
+                  </button>
+                </div>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card-cover">
+            @if (event.imageUrl) {
+            <img class="event-card-image" [src]="event.imageUrl" [alt]="event.event_name">
+            } @else {
+            <div class="event-cover-art">
+              <div class="cover-pattern card-cover-pattern">
+                <div class="shape gray-light circle s1"></div>
+                <div class="shape gray-light circle s2"></div>
+                <div class="shape gray-light circle s3"></div>
+                <div class="shape gray-light circle s4"></div>
+                <div class="shape gray-medium triangle s5"></div>
+                <div class="shape gray-medium square s6"></div>
+                <div class="shape gray-light semicircle s7"></div>
+                <div class="shape gray-light block s8"></div>
+                <div class="shape gray-dark circle s9"></div><div class="shape gray-medium-dark diamond s10"></div>
+                <div class="shape gray-medium-dark bow s11"></div>
+                <div class="shape gray-dark semicircle s12"></div>
+                <div class="shape gray-dark block s13"></div>
+                <div class="shape gray-light block s14"></div>
+              </div>
+            </div>
+            }
+          </div>
+        </article>
+      </div>
+      }
+    </div>
+    }
+  </div>
+  <div class="waiting-list-overlay" id="organizer-waiting-list-overlay" style="display: none;">
+    <div class="waiting-list-card">
+      <button class="waiting-list-close" type="button" (click)="closeWaitingList()">×</button>
+      <h2>Список очікування</h2>
+      @if (organizerWaitingListEvent) {
+      <p class="waiting-list-event-name">{{ organizerWaitingListEvent.event_name }}</p> }
+
+      <div class="waiting-list-content">
+        @if (organizerWaitingListRequests.length === 0) {
+        <div class="waiting-list-empty"><p>Список очікування порожній.</p></div>
+        } @else {
+        @for (request of organizerWaitingListRequests; track request.id) {
+        <div class="waiting-list-request">
+          <div class="waiting-list-request-header">
+            <strong>{{ request.user || 'Користувач' }}</strong>
+            <span>{{ formatWaitingListDate(request.createdAt) }}</span>
+          </div>
+          <div class="waiting-list-request-email">{{ request.email }}</div>
+          <div class="waiting-list-request-message">{{ request.message }}</div>
+        </div>
+        }
+        }
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="registration-settings-overlay" id="registration-settings-overlay"
+     style="display: none;">
+  <div class="registration-settings-card">
+    <button class="registration-settings-close" type="button"
+            (click)="closeRegistrationSettings()">×</button>
+    <h2>Форма реєстрації</h2>
+    <p class="registration-settings-description">
+    Виберіть поля, які учасник повинен заповнити під час реєстрації на подію.</p>
+    <div class="registration-settings-fields">
+      @for (field of editingRegistrationFields; track field.id) {
+      <div class="registration-settings-row">
+        <div class="registration-settings-field-info">
+          <strong>{{ field.label }}</strong>
+          <span>{{ getRegistrationFieldTypeName(field.type) }}</span>
+        </div>
+        <div class="registration-settings-controls">
+          <label>
+            <input type="checkbox" [checked]="field.enabled"
+                   (change)="toggleRegistrationFieldEnabled(field.id, $event)">
+            <span>Використовувати</span>
+          </label>
+          <label>
+            <input type="checkbox" [checked]="field.required"
+                   [disabled]="!field.enabled"
+                   (change)="toggleRegistrationFieldRequired(field.id, $event)">
+            <span>Обов'язкове</span>
+          </label>
+        </div>
+      </div>
+      }
+    </div>
+
+    <div class="registration-settings-actions">
+      <button class="registration-settings-cancel" type="button"
+              (click)="closeRegistrationSettings()">Скасувати</button>
+      <button class="registration-settings-save" type="button"
+              (click)="saveRegistrationSettings()">Зберегти</button>
+    </div>
+  </div>
+</div>
+
+<main class="poster-page" id="poster-page" style="visibility: hidden; display: none">
+  <div class="content-container">
+
+    <div class="events-header">
+      <h1>Афіша</h1>
+
+      <div class="events-header-controls">
+        <div class="city-filter">
+          <svg class="city-filter-icon" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor"
+               stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+
+          <input type="text"
+                 placeholder="Введіть місто"
+                 [value]="selectedCityFilter"
+                 (input)="setCityFilter($any($event.target).value)" />
+
+          @if (selectedCityFilter) {
+          <button class="city-filter-clear"
+                  type="button"
+                  aria-label="Очистити місто"
+                  (click)="setCityFilter('')">
+            ×
+          </button>
+          }
+        </div>
+
+        <div class="view-toggle">
+          <button type="button"
+                  class="view-toggle-btn"
+                  aria-label="Відображення списком"
+                  title="Список"
+                  [class.active]="viewMode === 'list'"
+                  [attr.aria-pressed]="viewMode === 'list'"
+                  (click)="setViewMode('list')">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" aria-hidden="true">
+              <path d="M9 6h12M9 12h12M9 18h12"></path>
+              <path d="M3 6h.01M3 12h.01M3 18h.01"></path>
+            </svg>
+          </button>
+
+          <button type="button"
+                  class="view-toggle-btn"
+                  aria-label="Відображення сіткою"
+                  title="Сітка"
+                  [class.active]="viewMode === 'grid'"
+                  [attr.aria-pressed]="viewMode === 'grid'"
+                  (click)="setViewMode('grid')">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+          </button>
+        </div>
+
+        <div class="filter-dropdown-wrap">
+          <button type="button"
+                  class="all-filters-btn"
+                  [class.active]="filtersOpen && filterPage === 'poster'"
+                  [attr.aria-expanded]="filtersOpen && filterPage === 'poster'"
+                  (click)="openFilters('poster')">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M7 12h10M10 18h4"></path>
+              <circle cx="8" cy="6" r="1"></circle>
+              <circle cx="15" cy="12" r="1"></circle>
+              <circle cx="12" cy="18" r="1"></circle>
+            </svg>
+            <span>Всі фільтри</span>
+          </button>
+
+          @if (filtersOpen && filterPage === 'poster') {
+          <div class="filter-dropdown">
+            <h3>Всі фільтри</h3>
+
+            <div class="filter-category">
+              <h4>Період</h4>
+
+              <label class="filter-option">
+                <input type="checkbox"
+                       [checked]="draftPeriod === 'future'"
+                       (change)="draftPeriod = 'future'">
+                <span>Майбутні</span>
+              </label>
+
+              <label class="filter-option">
+                <input type="checkbox"
+                       [checked]="draftPeriod === 'past'"
+                       (change)="draftPeriod = 'past'">
+                <span>Минулі</span>
+              </label>
+            </div>
+
+            <div class="filter-category">
+              <h4>Вартість</h4>
+
+              <label class="filter-option">
+                <input type="checkbox"
+                       [checked]="draftPriceFilter === 'all'"
+                       (change)="draftPriceFilter = 'all'">
+                <span>Усі</span>
+              </label>
+
+              <label class="filter-option">
+                <input type="checkbox"
+                       [checked]="draftPriceFilter === 'free'"
+                       (change)="draftPriceFilter = 'free'">
+                <span>Безкоштовні</span>
+              </label>
+
+              <label class="filter-option">
+                <input type="checkbox"
+                       [checked]="draftPriceFilter === 'paid'"
+                       (change)="draftPriceFilter = 'paid'">
+                <span>Платні</span>
+              </label>
+            </div>
+
+            <button type="button"
+                    class="apply-filters-btn"
+                    (click)="applyFilters()">
+              Застосувати фільтри
+            </button>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    @if (publicEventsLoading) {
+    <section class="empty-state">
+      <h2>Завантаження подій...</h2>
+    </section>
+    }@else if (filteredPublicEvents.length === 0) {
+    <section class="empty-state">
+      <div class="calendar-empty">
+        <div class="calendar-zero">0</div>
+        <div class="calendar-line"></div>
+        <div class="calendar-grid">
+          <span></span><span>
+          </span><span></span><span></span>
+        </div>
+      </div>
+
+      @if (selectedPosterEvents === 'future') {
+      <h2>Майбутніх опублікованих подій немає</h2>
+      <p>Нові опубліковані події з'являться тут.</p>
+      } @else {
+      <h2>Минулих опублікованих подій немає</h2>
+      <p>Завершені опубліковані події з'являться тут.</p>
+      }
+    </section>
+    } @else {
+    <div class="events-list" [class.grid-view]="viewMode === 'grid'"
+         [class.list-view]="viewMode === 'list'">
+      @for (event of filteredPublicEvents; track event.id) {
+      <div class="event-list-row">
+        <div class="event-date-side">
+          <strong>{{ getEventDay(event) }}</strong>
+          <span>{{ getEventWeekday(event) }}</span>
+        </div>
+        <div class="event-timeline-line"><span class="event-timeline-dot"></span></div>
+        <article class="event-card" [id]="'public-event-' + event.id">
+          <div class="event-card-content">
+            <div class="event-info">
+              <span class="event-info-label">
+                Назва події:
+              </span><span>{{ event.event_name }}</span>
+            </div>
+            <div class="event-info">
+              <span class="event-info-label">
+                Дата початку:
+              </span><span>{{ formatEventDateTime(event.event_start_time, event.timezone) }}</span>
+            </div>
+            <div class="event-info">
+              <span class="event-info-label">
+                Дата завершення:
+              </span><span>{{ formatEventDateTime(event.event_end_time, event.timezone) }}</span>
+            </div>
+            <div class="event-info">
+              <span class="event-info-label">
+                Локація:
+              </span><span>{{ event.location }}</span>
+            </div>
+            <div class="event-info">
+              <span class="event-info-label">
+                Адреса:
+              </span><span>{{ event.address || 'Не вказано' }}</span>
+            </div>
+            <div class="event-info description-info"
+                 [class.description-expanded]="isDescriptionExpanded(event.id)">
+
+              <span class="event-info-label">Опис:</span>
+
+              <span class="description-text">
+                @if (event.description && event.description.length > 180
+                && !isDescriptionExpanded(event.id)) {
+                {{ getShortDescription(event.description) }}...
+                } @else {
+                {{ event.description || 'Без опису' }}
+                }
+              </span>
+
+              @if (event.description && event.description.length > 180) {
+              <button type="button"
+                      class="description-toggle-btn"
+                      (click)="toggleDescription(event.id)">
+                {{ isDescriptionExpanded(event.id) ? 'Згорнути' : 'Показати більше' }}
+              </button>
+              }
+            </div>
+            <div class="event-info">
+              <span class="event-info-label">Ціна:</span>
+              @if (event.price > 0) {
+              <span>{{ event.price }} {{ event.currency }}</span>
+              } @else {
+              <span>Безкоштовно</span>
+              }
+            </div>
+            <div class="event-info">
+              <span class="event-info-label">Місткість:</span>
+              <span>{{ event.capacity !== null ? event.capacity : 'Без обмежень' }}</span>
+            </div>
+            <div class="event-info participants-info">
+              <span class="event-info-label">Учасники:</span>
+              @if (event.capacity !== null) {
+              <span>{{ event.participants }} / {{ event.capacity }}</span>
+              @if (isEventFull(event)) { <span class="event-full">Місць немає</span> }
+              } @else {
+              <span>{{ event.participants }} / ∞</span>
+              }
+            </div>
+            <div class="event-card-actions poster-card-actions">
+              @if (selectedPosterEvents === 'future') {
+              @if (!isEventFull(event)) {
+              <button class="event-register-btn" type="button"
+                      (click)="registerForEvent(event.id)">
+                Зареєструватися
+              </button>
+              } @else {
+              <button class="event-register-btn waiting-list-btn" type="button"
+                      (click)="openWaitingListForm(event.id)">
+                Список очікування
+              </button>
+              }
+              }
+
+              @if (selectedPosterEvents === 'past') {
+              <button class="event-review-btn" type="button"
+                      (click)="submitEventReview(event.id)">
+                Залишити відгук
+              </button>
+              }
+
+              <button class="registration-settings-btn copy-link-btn" type="button"
+                      (click)="copyEventLink(event.id)">
+                Копіювати посилання
+              </button>
+            </div>
+          </div>
+
+          <div class="event-card-cover">
+            @if (event.imageUrl) {
+            <img class="event-card-image" [src]="event.imageUrl" [alt]="event.event_name">
+            } @else {
+            <div class="event-cover-art">
+              <div class="cover-pattern card-cover-pattern">
+                <div class="shape gray-light circle s1"></div>
+                <div class="shape gray-light circle s2"></div>
+                <div class="shape gray-light circle s3"></div>
+                <div class="shape gray-light circle s4"></div>
+                <div class="shape gray-medium triangle s5"></div>
+                <div class="shape gray-medium square s6"></div>
+                <div class="shape gray-light semicircle s7"></div>
+                <div class="shape gray-light block s8"></div>
+                <div class="shape gray-dark circle s9"></div>
+                <div class="shape gray-medium-dark diamond s10"></div>
+                <div class="shape gray-medium-dark bow s11"></div>
+                <div class="shape gray-dark semicircle s12"></div>
+                <div class="shape gray-dark block s13"></div>
+                <div class="shape gray-light block s14"></div>
+              </div>
+            </div>
+            }
+          </div>
+        </article>
+      </div>
+      }
+    </div>
+    }
+  </div>
+</main>
+<main class="create-page" id="create-page" style="visibility: hidden; display: none">
+  <div class="create-layout">
+    <aside class="create-left">
+      <div id="event-cover-card" class="cover-card" [class.has-custom-image]="eventImageUrl">
+        @if (!eventImageUrl) {
+        <div class="cover-pattern">
+          <div class="shape gray-light circle s1"></div>
+          <div class="shape gray-light circle s2"></div>
+          <div class="shape gray-light circle s3"></div>
+          <div class="shape gray-light circle s4"></div>
+          <div class="shape gray-medium triangle s5"></div>
+          <div class="shape gray-medium square s6"></div>
+          <div class="shape gray-light semicircle s7"></div>
+          <div class="shape gray-light block s8"></div>
+          <div class="shape gray-dark circle s9"></div>
+          <div class="shape gray-medium-dark diamond s10"></div>
+          <div class="shape gray-medium-dark bow s11"></div>
+          <div class="shape gray-dark semicircle s12"></div>
+          <div class="shape gray-dark block s13"></div>
+          <div class="shape gray-light block s14"></div>
+        </div>
+        <button class="cover-upload-main"
+                type="button"
+                aria-label="Завантажити зображення"
+                (click)="openEventImagePicker()">
+          <span class="cover-upload-icon" aria-hidden="true">
+            <svg class="image-icon"
+                 viewBox="0 0 24 24"
+                 focusable="false"
+                 xmlns="http://www.w3.org/2000/svg">
+              <rect x="3.5" y="4.5" width="17" height="15" rx="3"
+                    fill="none" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="9" cy="9.5" r="1.7" fill="currentColor" />
+              <path d="M6.5 17l4.1-4.2 3.1 3.1 2.2-2.2 2.6 3.3"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="cover-upload-text">Завантажити фото<br>або відео</span>
+        </button>
+        }
+        @if (eventImageUrl) {
+        <img class="event-cover-image" [src]="eventImageUrl" alt="Обкладинка події">
+        <button class="cover-upload-small"
+                type="button"
+                title="Змінити зображення"
+                aria-label="Змінити зображення"
+                (click)="openEventImagePicker()">
+          <svg class="image-icon"
+               viewBox="0 0 24 24"
+               aria-hidden="true"
+               focusable="false"
+               xmlns="http://www.w3.org/2000/svg">
+            <rect x="3.5" y="4.5" width="17" height="15" rx="3"
+                  fill="none" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="9" cy="9.5" r="1.7" fill="currentColor" />
+            <path d="M6.5 17l4.1-4.2 3.1 3.1 2.2-2.2 2.6 3.3"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+          </svg>
+        </button>
+        }
+        <input id="event-image-input" class="event-image-input" type="file"
+        accept="image/jpeg, image/png, image/webp" (change)="onEventImageSelected($event)">
+      </div>
+    </aside>
+    <section class="create-main">
+      <div class="title-row">
+        <input id="event-title" class="event-title-input" type="text" placeholder="Назва події">
+      </div>
+      <div class="date-card">
+        <div class="timeline"><span class="timeline-dot filled"></span>
+        <span class="timeline-line"></span><span class="timeline-dot"></span></div>
+        <div class="date-labels"><span>Початок</span><span>Кінець</span></div>
+        <div class="date-fields">
+          <div class="date-row">
+            <div class="datetime-input-shell date-shell" (click)="onDateTimeShellClick($event, 'event-start-date')">
+              <input id="event-start-date"
+               class="date-input" type="date" required aria-label="Дата початку">
+              <span class="mobile-datetime-placeholder"
+              aria-hidden="true">дд.мм.гггг</span>
+              <svg class="mobile-datetime-icon mobile-calendar-icon"
+               viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="5" width="16" height="15" rx="2" fill="none"
+                 stroke="currentColor" stroke-width="1.8" />
+                <path d="M8 3v4M16 3v4M4 9h16" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="datetime-input-shell time-shell" (click)="onDateTimeShellClick($event, 'event-start-time')">
+              <input id="event-start-time" class="time-input" type="time" required aria-label="Час початку">
+              <span class="mobile-datetime-placeholder" aria-hidden="true">--:--</span>
+              <svg class="mobile-datetime-icon mobile-clock-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path d="M12 7.5V12l3 2" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+          <div class="date-row">
+            <div class="datetime-input-shell date-shell" (click)="onDateTimeShellClick($event, 'event-end-date')">
+              <input id="event-end-date" class="date-input" type="date" required aria-label="Дата завершення">
+              <span class="mobile-datetime-placeholder" aria-hidden="true">дд.мм.гггг</span>
+              <svg class="mobile-datetime-icon mobile-calendar-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path d="M8 3v4M16 3v4M4 9h16" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="datetime-input-shell time-shell" (click)="onDateTimeShellClick($event, 'event-end-time')">
+              <input id="event-end-time" class="time-input" type="time" required aria-label="Час завершення">
+              <span class="mobile-datetime-placeholder" aria-hidden="true">--:--</span>
+              <svg class="mobile-datetime-icon mobile-clock-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path d="M12 7.5V12l3 2" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-card event-field-row">
+        <div class="location-box">
+          <button class="location-select" type="button" (click)="toggleLocationDropdown()">
+            <span [class.location-placeholder]="!selectedLocation">
+            {{ selectedLocation || 'Додати локацію' }}</span>
+          </button>
+          @if (locationDropdownOpen) {
+          <div class="location-dropdown">
+            <div class="location-group-title">Польща</div>
+            <button type="button" (click)="selectLocation('Краків')">Краків</button>
+            <button type="button" (click)="selectLocation('Варшава')">Варшава</button>
+            <button type="button" (click)="selectLocation('Вроцлав')">Вроцлав</button>
+            <button type="button" (click)="selectLocation('Гданськ')">Гданськ</button>
+            <button type="button" (click)="selectLocation('Познань')">Познань</button>
+            <button type="button" (click)="selectLocation('Лодзь')">Лодзь</button>
+            <button type="button" (click)="selectLocation('Катовіце')">Катовіце</button>
+            <button type="button" (click)="selectLocation('Люблін')">Люблін</button>
+            <button type="button" (click)="selectLocation('Щецин')">Щецин</button>
+            <button type="button" (click)="selectLocation('Жешув')">Жешув</button>
+
+            <div class="location-group-title">Україна</div>
+            <button type="button" (click)="selectLocation('Київ')">Київ</button>
+            <button type="button" (click)="selectLocation('Львів')">Львів</button>
+            <button type="button" (click)="selectLocation('Одеса')">Одеса</button>
+            <button type="button" (click)="selectLocation('Дніпро')">Дніпро</button>
+            <button type="button" (click)="selectLocation('Харків')">Харків</button>
+            <button type="button" (click)="selectLocation('Івано-Франківськ')">Івано-Франківськ</button>
+            <button type="button" (click)="selectLocation('Ужгород')">Ужгород</button>
+            <button type="button" (click)="selectLocation('Чернівці')">Чернівці</button>
+
+            <div class="location-group-title">Європа</div>
+            <button type="button" (click)="selectLocation('Берлін')">Берлін</button>
+            <button type="button" (click)="selectLocation('Прага')">Прага</button>
+            <button type="button" (click)="selectLocation('Відень')">Відень</button>
+            <button type="button" (click)="selectLocation('Братислава')">Братислава</button>
+            <button type="button" (click)="selectLocation('Будапешт')">Будапешт</button>
+            <button type="button" (click)="selectLocation('Лондон')">Лондон</button>
+            <button type="button" (click)="selectLocation('Париж')">Париж</button>
+            <button type="button" (click)="selectLocation('Рим')">Рим</button>
+            <button type="button" (click)="selectLocation('Мадрид')">Мадрид</button>
+            <button type="button" (click)="selectLocation('Амстердам')">Амстердам</button>
+
+            <div class="location-group-title">Інші</div>
+            <button type="button" (click)="selectLocation('Нью-Йорк')">Нью-Йорк</button>
+            <button type="button" (click)="selectLocation('Лос-Анджелес')">Лос-Анджелес</button>
+            <button type="button" (click)="selectLocation('Торонто')">Торонто</button>
+            <button type="button" (click)="selectLocation('Токіо')">Токіо</button>
+            <button type="button" (click)="selectLocation('Інше місце')">Інше місце</button>
+          </div>
+          }
+        </div>
+      </div>
+      <div class="form-card event-field-row address-card">
+        <input id="event-address" class="event-address-input" type="text" placeholder="Додати адресу">
+      </div>
+      <div class="form-card description-card">
+        <textarea id="event-description" class="event-description" placeholder="Додати опис"></textarea>
+      </div>
+      <h3 class="section-title">Параметри події</h3>
+      <div class="settings-card">
+        <div class="setting-row">
+          <div class="setting-left"><span>Ціна квитка</span></div>
+          <select id="event-price" class="setting-select" (change)="onPriceTypeChange($event)">
+            <option value="free">Безкоштовно</option>
+            <option value="paid">Платно</option>
+          </select>
+        </div>
+        @if (isPaidEvent) {
+        <div class="setting-row">
+          <div class="setting-left"><span>Ціна</span></div>
+          <div class="price-selects">
+            <input id="ticket-price" class="ticket-price-input"
+            type="number" min="0" step="0.01" value="0.00" placeholder="0.00">
+            <select id="ticket-currency" class="setting-select"
+            [value]="ticketCurrency" (change)="onCurrencyChange($event)">
+              <option value="PLN">PLN — zł</option>
+              <option value="EUR">EUR — €</option>
+              <option value="USD">USD — $</option>
+              <option value="UAH">UAH — ₴</option>
+            </select>
+          </div>
+        </div>
+        }
+        <div class="setting-row event-status-setting">
+          <div class="setting-left">
+            <span>Статус</span>
+          </div>
+          <div class="event-status-control">
+            <span class="event-status-value">
+              {{ eventPublished ? 'Опублікована' : 'Не опублікована' }}
+            </span>
+            <label class="switch status-indicator"
+            [attr.title]="eventPublished ? 'Подія опублікована' : 'Подія не опублікована'">
+              <input id="event-published-status"
+                     type="checkbox"
+                     [checked]="eventPublished"
+                     (change)="onEventPublishedChange($event)">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-left"><span>Місткість</span></div>
+          <div class="capacity-wrapper"><input id="event-capacity"
+          class="capacity-input" type="number" min="1" value="20"></div>
+        </div>
+      </div>
+      <button class="create-submit-btn" type="button" (click)="submitEvent()">
+      {{ editingEventId ? 'Зберегти' : 'Створити подію' }}</button>
+    </section>
+  </div>
+</main>
+<main id="calendars-page" class="calendars-page" style="visibility: hidden; display: none">
+  <div class="calendars-container">
+    <h1 class="calendars-title">Календарі</h1>
+    <section class="my-calendars-section">
+      <div class="calendars-section-header">
+        <h2>Мої календарі</h2>
+        <button class="create-calendar-btn" type="button"
+            (click)="openCreateCalendar()">Створити</button>
+      </div>
+      <div class="calendar-cards">
+        @if (calendarsLoading) {
+        <div class="calendars-empty">
+          <h3>Завантаження календарів...</h3>
+        </div>
+        } @else if (calendarsLoadError) {
+        <div class="calendars-empty calendars-load-error">
+          <h3>Не вдалося завантажити календарі</h3>
+          <p>{{ calendarsLoadError }}</p>
+          <button class="calendar-retry-btn" type="button" (click)="openCalendars()">Спробувати ще раз</button>
+        </div>
+        } @else if (calendarList.length === 0) {
+        <div class="calendars-empty">
+          <div class="calendars-empty-icon">▣</div>
+          <h3>Календарів немає</h3>
+          <p>Створені календарі будуть відображатися тут.</p>
+        </div>
+        } @else {
+        @for (calendar of calendarList; track calendar.id) {
+        <article class="calendar-card">
+          <div class="calendar-avatar calendar-gradient" [style.backgroundColor]="calendar.color">
+            <span class="loading-circle">•••</span>
+          </div>
+          <h3>{{ calendar.calendar_name }}</h3>
+          <p>{{ calendar.calendar_description || 'Немає опису' }}</p>
+        </article>
+        }
+        }
+      </div>
+    </section>
+    <div class="calendars-divider"></div>
+    <section class="subscriptions-section">
+      <h2>Підписки</h2>
+      <article class="subscription-card">
+        <div class="subscription-icon"><span>0</span></div>
+        <h3>Немає підписок</h3>
+        <p>Коли ви підпишетеся на календар, він з'явиться тут.</p>
+      </article>
+    </section>
+  </div>
+</main>
+<main id="create-calendar-page" class="create-calendar-page" style="visibility: hidden; display: none">
+  <div class="create-calendar-container">
+    <h1 class="create-calendar-title">Створити календар</h1>
+    <section class="calendar-create-card">
+      <div class="calendar-cover-preview"><div class="calendar-cover-art"></div></div>
+      <div class="calendar-main-info">
+        <div class="calendar-create-avatar"><span class="calendar-loader"></span></div>
+        <input id="calendar-name" class="calendar-name-input" type="text" placeholder="Назва календаря">
+        <textarea id="calendar-description" class="calendar-description-input" placeholder="Додайте короткий опис."></textarea>
+      </div>
+    </section>
+    <section class="calendar-settings-card">
+      <h2>Налаштування</h2>
+      <div class="calendar-settings-grid">
+        <div class="calendar-settings-left">
+          <span class="calendar-setting-label">Колір відтінку</span>
+          <div class="calendar-colors">
+            <button class="calendar-color color-white selected" type="button" data-color="#d9d9d9" (click)="selectCalendarColor('#d9d9d9', $event)"></button>
+            <button class="calendar-color color-pink" type="button" data-color="#ef78aa" (click)="selectCalendarColor('#ef78aa', $event)"></button>
+            <button class="calendar-color color-purple" type="button" data-color="#c45bed" (click)="selectCalendarColor('#c45bed', $event)"></button>
+            <button class="calendar-color color-violet" type="button" data-color="#9579ee" (click)="selectCalendarColor('#9579ee', $event)"></button>
+            <button class="calendar-color color-blue" type="button" data-color="#6da9ef" (click)="selectCalendarColor('#6da9ef', $event)"></button>
+            <button class="calendar-color color-green" type="button" data-color="#6bd267" (click)="selectCalendarColor('#6bd267', $event)"></button>
+            <button class="calendar-color color-yellow" type="button" data-color="#efc46c" (click)="selectCalendarColor('#efc46c', $event)"></button>
+            <button class="calendar-color color-orange" type="button" data-color="#f09a6d" (click)="selectCalendarColor('#f09a6d', $event)"></button>
+            <button class="calendar-color color-red" type="button" data-color="#f36d65" (click)="selectCalendarColor('#f36d65', $event)"></button>
+          </div>
+          <label class="calendar-setting-label link-label" for="calendar-link">Публічне посилання</label>
+          <div class="calendar-public-link"><span>eventhub/</span><input id="calendar-link" type="text" placeholder="calendar"></div>
+        </div>
+        <div class="calendar-settings-right">
+          <span class="calendar-setting-label">Місцезнаходження</span>
+          <div class="location-mode">
+            <button id="location-city" class="location-mode-btn" type="button" (click)="setCalendarLocationMode('city')">Місто</button>
+            <button id="location-global" class="location-mode-btn active" type="button" (click)="setCalendarLocationMode('global')">Глобальний</button>
+          </div>
+          <div class="calendar-map-preview"><div class="map-background"><span>Європа</span><span>Азія</span><span>Африка</span></div></div>
+        </div>
+      </div>
+    </section>
+    <button class="submit-calendar-btn" type="button" (click)="submitCalendar()">Створити календар</button>
+  </div>
+</main>
+<main class="entry-page" id="entry-page">
+  <div class="slider-background">
+    @for (slide of slides; track slide; let i = $index) {
+    <img [src]="slide" [class.active]="i === currentSlide" class="background-slide" alt="">
+    }
+  </div>
+  <div class="entry-header">
+    <h1 class="entry-logo app-logo-clickable" role="button" tabindex="0" (click)="goHome()" (keydown.enter)="goHome()" (keydown.space)="goHome()">EventHub</h1>
+    <button class="signup-button" type="button" (click)="cl()">Зареєструватися</button>
+  </div>
+  <div class="entry-content">
+    <p class="entry-subtitle"><span>Легко створюйте, знаходьте</span><span>та організовуйте події</span></p>
+    <button class="create-event-button" type="button" (click)="cl4()">Увійти</button>
+    <button class="poster-button" type="button" (click)="openPublicPoster()">Афіша подій</button>
+  </div>
+</main>
+@if (loginRequiredDialogOpen) {
+<div class="login-required-overlay">
+  <section class="login-required-dialog"
+           role="alertdialog"
+           aria-modal="true"
+           aria-labelledby="login-required-message">
+    <p id="login-required-message" class="login-required-message">
+      Спочатку увійдіть в акаунт
+    </p>
+    <div class="login-required-actions">
+      <a class="login-required-link"
+         href="#"
+         (click)="openLoginFromRequiredDialog($event)">
+        Увійти
+      </a>
+      <button class="login-required-ok"
+              type="button"
+              (click)="openLoginFromRequiredDialog($event)">
+        OK
+      </button>
+    </div>
+  </section>
+</div>
+}
+<div class="registration-form-overlay" id="registration-form-overlay" style="display: none;">
+  <div class="registration-form-card">
+    <button class="registration-form-close" type="button" (click)="closeRegistrationForm()">×</button>
+    <h2>Реєстрація на подію</h2>
+    <p id="registration-event-name"></p>
+    <div class="registration-form-fields">
+      @for (field of selectedRegistrationEvent?.registrationFields ?? []; track field.id) {
+      @if (field.enabled) {
+      <div class="registration-field">
+        <label [for]="'registration-' + field.id">
+          {{ field.label }}
+          @if (field.required) { <span>*</span> }
+        </label>
+        @if (field.type === 'textarea') {
+        <textarea [id]="'registration-' + field.id" [required]="field.required" [placeholder]="'Введіть ' + field.label.toLowerCase()"></textarea>
+        } @else {
+        <input [id]="'registration-' + field.id" [type]="field.type" [required]="field.required" [placeholder]="'Введіть ' + field.label.toLowerCase()">
+        }
+      </div>
+      }
+      }
+    </div>
+    <div class="registration-form-actions">
+      <button type="button" (click)="closeRegistrationForm()">Скасувати</button>
+      <button type="button" (click)="submitRegistrationForm()">Зареєструватися</button>
+    </div>
+  </div>
+</div>
+<div class="registration-form-overlay" id="waiting-list-form-overlay" style="display: none;">
+  <div class="registration-form-card">
+    <button class="registration-form-close" type="button" (click)="closeWaitingListForm()">×</button>
+    <h2>Список очікування</h2>
+    <p id="waiting-list-event-name"></p>
+    <div class="registration-form-fields">
+      <div class="registration-field">
+        <label for="waiting-list-email">Email *</label>
+        <input id="waiting-list-email" type="email" placeholder="Введіть email">
+      </div>
+      <div class="registration-field">
+        <label for="waiting-list-message">Повідомлення організатору *</label>
+        <textarea id="waiting-list-message" placeholder="Напишіть повідомлення організатору"></textarea>
+      </div>
+    </div>
+    <div class="registration-form-actions">
+      <button type="button" (click)="closeWaitingListForm()">Скасувати</button>
+      <button type="button" (click)="submitWaitingListRequest()">Надіслати</button>
+    </div>
+  </div>
+</div>
+<div class="participants-overlay" id="participants-overlay" style="display: none;">
+  <div class="participants-card">
+    <button class="participants-close" type="button" (click)="closeParticipants()">×</button>
+    <h2>Учасники</h2>
+    @if (selectedParticipantsEvent) { <p class="participants-event-name">{{ selectedParticipantsEvent.event_name }}</p> }
+    <div class="participants-content">
+      @if (selectedEventRegistrations.length === 0) {
+      <div class="participants-empty">Поки що немає зареєстрованих учасників.</div>
+      } @else {
+      @for (participant of selectedEventRegistrations; track $index; let i = $index) {
+      <div class="participant-item">
+        <div class="participant-info">
+          <strong>{{ participant.name || 'Учасник' }}</strong>
+          @if (participant.email) { <span>{{ participant.email }}</span> }
+          @if (participant.phone) { <span>{{ participant.phone }}</span> }
+          @if (participant.comment) { <p>{{ participant.comment }}</p> }
+        </div>
+        <button class="participant-remove" type="button" (click)="removeParticipant(i)">Видалити</button>
+      </div>
+      }
+      }
+    </div>
+  </div>
+</div>
+<div class="reviews-overlay" id="reviews-overlay" style="display: none;">
+  <div class="reviews-card">
+    <button class="reviews-close" type="button" (click)="closeReviewsModule()">×</button>
+    <h2>Модуль відгуків</h2>
+    @if (selectedReviewsEvent) {
+    <p class="reviews-event-name">{{ selectedReviewsEvent.event_name }}</p>
+    }
+    <div class="reviews-content">
+      @if (reviewsLoading) {
+      <div class="reviews-empty">Завантаження відгуків...</div>
+      } @else if (eventReviews.length === 0) {
+      <div class="reviews-empty">Поки що немає відгуків про цю подію.</div>
+      } @else {
+      @for (review of eventReviews; track review.id) {
+      <article class="review-item">
+        <div class="review-item-header">
+          <strong>{{ review.user.name || 'Користувач' }}</strong>
+          <span class="review-rating">{{ review.rating }} / 5</span>
+        </div>
+        <p class="review-comment">{{ review.comment }}</p>
+        <span class="review-date">{{ formatReviewDate(review.createdAt) }}</span>
+      </article>
+      }
+      }
+    </div>
+  </div>
+</div>
