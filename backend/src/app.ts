@@ -10,8 +10,12 @@ import { errorMiddleware } from "./middleware/error.middleware.js";
 const app = express();
 app.use(
   cors({
-    origin: ["http://localhost:4200", "http://127.0.0.1:4200"],
-    credentials: true,
+    origin: [
+      "http://localhost:4200",
+      "http://127.0.0.1:4200",
+      "https://eventhub-frontend-fmfq.onrender.com"
+    ],
+    credentials: true
   })
 );
 app.use(express.json({ limit: "25mb" }));
