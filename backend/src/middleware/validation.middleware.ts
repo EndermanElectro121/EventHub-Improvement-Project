@@ -3,13 +3,12 @@ import type {
   Request,
   Response,
 } from "express";
-
-export function validateRegister(
-  req: Request,
-  res: Response,
-  next: NextFunction
-): void {
-  const { name, email, password } = req.body;
+const MAX_NAME_LENGTH = 100;
+export function validateRegisterInput(
+  name: unknown,
+  email: unknown,
+  password: unknown
+): string | null {
 
   if (
     typeof name !== "string" ||
@@ -19,20 +18,34 @@ export function validateRegister(
     typeof password !== "string" ||
     !password
   ) {
+    return "Name, email and password are required";
+  }
+
+  if (name.length > MAX_NAME_LENGTH) {
+    return "Name must not exceed 100 characters";
+  }
+
+  return null;
+}
+export function validateRegister(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): void {
+
+  const error = validateRegisterInput(
+    req.body.name,
+    req.body.email,
+    req.body.password
+  );
+
+  if (error) {
     res.status(400).json({
       success: false,
-      message: "Name, email and password are required",
+      message: error,
     });
     return;
   }
-
-  /*if (password.length < 6) {
-    res.status(400).json({
-      success: false,
-      message: "Password must contain at least 6 characters",
-    });
-    return;
-  }*/
 
   next();
 }

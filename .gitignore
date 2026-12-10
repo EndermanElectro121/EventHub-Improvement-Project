@@ -41,5 +41,6 @@ Thumbs.db
 
 # Generated files
 backend/generated/
+backend/dist/
 # Old Git history backup
 .git-backup/
