@@ -502,6 +502,38 @@ export class App implements OnInit {
       notificationsPanel.style.visibility = 'hidden';
     }
   }
+  resetCreateFormValidation(): void {
+    const fieldIds = [
+      'event-title',
+      'event-start-date',
+      'event-start-time',
+      'event-end-date',
+      'event-end-time',
+      'event-address',
+      'event-description',
+      'event-capacity',
+      'ticket-price'
+    ];
+
+    fieldIds.forEach(id => {
+      const element = document.getElementById(id);
+
+      if (element instanceof HTMLInputElement) {
+        this.setFieldInvalid(element, false);
+        this.setFieldError(element, '');
+      } else if (element instanceof HTMLTextAreaElement) {
+        element.classList.remove('input-invalid');
+        element.removeAttribute('aria-invalid');
+      }
+    });
+
+    document.querySelectorAll('#create-page .input-invalid').forEach(element => {
+      element.classList.remove('input-invalid');
+    });
+
+    this.getEl<HTMLDivElement>('event-cover-card')
+      ?.classList.remove('cover-invalid');
+  }
   ngOnInit(): void {
     console.log('App initialized');
 
@@ -747,7 +779,7 @@ export class App implements OnInit {
     }
 
     const eventUrl =
-      `${this.publicBaseUrl}/?event=${encodeURIComponent(eventId)}`;
+      `${window.location.origin}/?event=${encodeURIComponent(eventId)}`;
 
     try {
 
@@ -1250,24 +1282,33 @@ export class App implements OnInit {
    * открытии формы пользователь видел только placeholder.
    */
   private resetAuthInputs(): void {
-    const authInputIds = [
-      'el4',  // signup: имя
-      'el6',  // signup: email
-      'el8',  // signup: пароль
-      'el10', // signup: повтор пароля
-      'el18', // login: email
-      'el20'  // login: пароль
+    // Очищаем поля регистрации
+    const signupInputIds = [
+      'el4',
+      'el6',
+      'el8',
+      'el10'
     ];
 
-    authInputIds.forEach(id => {
+    signupInputIds.forEach(id => {
       const input = this.getInput(id);
-
       if (input) {
         input.value = '';
       }
     });
-  }
 
+    // Заполняем поля входа
+    const loginEmail = this.getInput('el18');
+    const loginPassword = this.getInput('el20');
+
+    if (loginEmail) {
+      loginEmail.value = 'postvolodymyr11@gmail.com';
+    }
+
+    if (loginPassword) {
+      loginPassword.value = 'volodymyr11';
+    }
+  }
   private openAuthPage(mode: 'signup' | 'login'): void {
     // Каждый новый вход на Login / Sign Up начинается с пустых полей.
     this.resetAuthInputs();
@@ -1931,79 +1972,50 @@ export class App implements OnInit {
     if (!input) return;
     input.click()
   }
-  onEventImageSelected(
-    event: Event
-  ): void {
-
-    const input =
-      event.target as
-      HTMLInputElement;
-
-
-    const file =
-      input.files?.[0];
-
+  onEventImageSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
 
     if (!file) {
       return;
     }
 
-
-    if (
-      !file.type.startsWith(
-        'image/'
-      )
-    ) {
-
-      alert(
-        'Оберіть файл зображення.'
-      );
-
+    if (!file.type.startsWith('image/')) {
+      alert('Оберіть файл зображення.');
       input.value = '';
-
       return;
     }
 
+    const maxSize = 10 * 1024 * 1024;
 
-    const maxSize =
-      10 *
-      1024 *
-      1024;
-
-
-    if (
-      file.size >
-      maxSize
-    ) {
-
-      alert(
-        'Розмір зображення не повинен перевищувати 10 MB.'
-      );
-
+    if (file.size > maxSize) {
+      alert('Розмір зображення не повинен перевищувати 10 MB.');
       input.value = '';
-
       return;
     }
 
-
-    const reader =
-      new FileReader();
-
+    const reader = new FileReader();
 
     reader.onload = () => {
-
-      this.eventImageFile =
-        file;
+      this.eventImageFile = file;
 
       this.eventImageUrl =
-        typeof reader.result ===
-          'string'
+        typeof reader.result === 'string'
           ? reader.result
           : null;
+
+      if (this.eventImageUrl) {
+        this.getEl<HTMLDivElement>('event-cover-card')
+          ?.classList.remove('cover-invalid');
+      }
 
       this.cdr.detectChanges();
     };
 
+    reader.onerror = () => {
+      alert('Не вдалося завантажити зображення.');
+      input.value = '';
+    };
 
     reader.readAsDataURL(file);
   }
@@ -2082,6 +2094,7 @@ export class App implements OnInit {
   ============================== */
 
   createEvent(): void {
+    this.resetCreateFormValidation();
     const logo = this.getEl('logo');
 
     // Каждый раз при открытии новой формы возвращаем корректные
@@ -2150,207 +2163,371 @@ export class App implements OnInit {
 
     return result;
   }
-  async submitEvent(): Promise<void> {
+  private setFieldInvalid(
+    input: HTMLInputElement | null,
+    invalid: boolean
+  ): void {
+    if (!input) {
+      return;
+    }
 
-    const title =
-      this.getEl<HTMLInputElement>(
-        'event-title'
+    if (invalid) {
+      input.style.setProperty(
+        'background-color',
+        '#fff0f0',
+        'important'
       );
-    const startDate =
-      this.getEl<HTMLInputElement>(
-        'event-start-date'
+
+      input.style.setProperty(
+        'border',
+        '2px solid #e53935',
+        'important'
       );
-    const startTime =
-      this.getEl<HTMLInputElement>(
-        'event-start-time'
+
+      input.style.setProperty(
+        'outline',
+        'none',
+        'important'
       );
-    const endDate =
-      this.getEl<HTMLInputElement>(
-        'event-end-date'
+
+      input.style.setProperty(
+        'box-shadow',
+        '0 0 0 1px rgba(229, 57, 53, 0.15)',
+        'important'
       );
-    const endTime =
-      this.getEl<HTMLInputElement>(
-        'event-end-time'
-      );
-    const addressInput =
-      this.getEl<HTMLInputElement>(
-        'event-address'
-      );
-    const description =
-      this.getEl<HTMLTextAreaElement>(
-        'event-description'
-      );
-    const capacityInput =
-      this.getEl<HTMLInputElement>(
-        'event-capacity'
-      );
-    const priceInput =
-      this.getEl<HTMLInputElement>(
-        'ticket-price'
-      );
-    const priceType =
-      this.getEl<HTMLSelectElement>(
-        'event-price'
-      );
-    const eventName =
-      title?.value.trim() ?? '';
-    if (!eventName) {
-      alert(
-        'Введіть назву події.'
-      );
-      title?.focus();
-      return;
+    } else {
+      input.style.removeProperty('background-color');
+      input.style.removeProperty('border');
+      input.style.removeProperty('outline');
+      input.style.removeProperty('box-shadow');
     }
-    if (!startDate?.value) {
-      alert(
-        'Оберіть дату початку події.'
-      );
-      startDate?.focus();
-      return;
+
+    input.classList.toggle('input-invalid', invalid);
+  }
+  onPriceInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const value = input.value.trim().replace(',', '.');
+
+    let message = '';
+
+    if (!value) {
+      message = 'Введіть вартість квитка.';
+    } else if (!/^\d+(?:\.\d{1,2})?$/.test(value)) {
+      message = 'Введіть число максимум із двома знаками після коми.';
+    } else if (!Number.isFinite(Number(value)) || Number(value) <= 0) {
+      message = 'Вартість повинна бути більше 0.';
     }
-    if (!startTime?.value) {
-      alert(
-        'Оберіть час початку події.'
-      );
-      startTime?.focus();
-      return;
+
+    this.setFieldInvalid(input, !!message);
+    this.setFieldError(input, message);
+  }
+
+  onCapacityInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const value = input.value.trim();
+
+    let message = '';
+
+    if (!value) {
+      message = 'Введіть місткість події.';
+    } else if (!/^\d+$/.test(value)) {
+      message = 'Місткість повинна бути цілим числом.';
+    } else if (value.length > 8) {
+      message = 'Максимальна місткість — 99 999 999.';
+    } else if (Number(value) <= 0) {
+      message = 'Місткість повинна бути більше 0.';
     }
-    if (!endDate?.value) {
-      alert(
-        'Оберіть дату завершення події.'
+
+    this.setFieldInvalid(input, !!message);
+    this.setFieldError(input, message);
+  }
+
+
+
+  async submitEvent(): Promise<void> {
+    const title = this.getEl<HTMLInputElement>('event-title');
+    const startDate = this.getEl<HTMLInputElement>('event-start-date');
+    const startTime = this.getEl<HTMLInputElement>('event-start-time');
+    const endDate = this.getEl<HTMLInputElement>('event-end-date');
+    const endTime = this.getEl<HTMLInputElement>('event-end-time');
+
+    const addressInput = this.getEl<HTMLInputElement>('event-address');
+    const description = this.getEl<HTMLTextAreaElement>('event-description');
+    const capacityInput = this.getEl<HTMLInputElement>('event-capacity');
+    const priceInput = this.getEl<HTMLInputElement>('ticket-price');
+    const priceType = this.getEl<HTMLSelectElement>('event-price');
+
+    const locationButton =
+      document.querySelector<HTMLButtonElement>(
+        '#create-page .location-select'
       );
-      endDate?.focus();
-      return;
+
+    const locationContainer =
+      locationButton?.closest('.event-field-row') as HTMLElement | null;
+
+    const descriptionContainer =
+      description?.closest('.description-card') as HTMLElement | null;
+    const addressContainer =
+      addressInput?.closest('.address-card') as HTMLElement | null;
+
+    const coverCard =
+      this.getEl<HTMLDivElement>('event-cover-card');
+
+    const eventName = title?.value.trim() ?? '';
+    const eventLocation = (this.selectedLocation ?? '').trim();
+    const addressValue = addressInput?.value.trim() ?? '';
+    const descriptionValue = description?.value.trim() ?? '';
+
+    const isPaid = priceType?.value === 'paid';
+
+    let hasErrors = false;
+
+    // =========================
+    // VALIDATION HELPERS
+    // =========================
+
+    const markInvalid = (
+      input: HTMLInputElement | null,
+      invalid: boolean,
+      message: string
+    ): void => {
+      if (invalid) {
+        hasErrors = true;
+      }
+
+      this.setFieldInvalid(input, invalid);
+      this.setFieldError(input, invalid ? message : '');
+    };
+
+    const markElementInvalid = (
+      element: HTMLElement | null,
+      invalid: boolean
+    ): void => {
+      if (invalid) {
+        hasErrors = true;
+      }
+
+      element?.classList.toggle('input-invalid', invalid);
+    };
+
+    // =========================
+    // REQUIRED FIELDS
+    // =========================
+
+    // Название события.
+    markInvalid(
+      title,
+      !title || eventName.length === 0,
+      'Введіть назву події.'
+    );
+
+    // Дата и время начала.
+    markInvalid(
+      startDate,
+      !startDate || !startDate.value,
+      'Оберіть дату початку події.'
+    );
+
+    markInvalid(
+      startTime,
+      !startTime || !startTime.value,
+      'Оберіть час початку події.'
+    );
+
+    // Дата и время завершения.
+    markInvalid(
+      endDate,
+      !endDate || !endDate.value,
+      'Оберіть дату завершення події.'
+    );
+
+    markInvalid(
+      endTime,
+      !endTime || !endTime.value,
+      'Оберіть час завершення події.'
+    );
+
+    // Локация.
+    markElementInvalid(
+      locationContainer,
+      eventLocation.length === 0
+    );
+
+    // Адрес.
+    // Адрес — подсвечиваем всю карточку.
+    markElementInvalid(
+      addressContainer,
+      !addressInput || addressValue.length === 0
+    );
+
+    // Описание.
+    markElementInvalid(
+      descriptionContainer,
+      !description || descriptionValue.length === 0
+    );
+
+    // Изображение.
+    const hasImage =
+      typeof this.eventImageUrl === 'string' &&
+      this.eventImageUrl.trim().length > 0;
+
+    if (!hasImage) {
+      hasErrors = true;
     }
-    if (!endTime?.value) {
-      alert(
-        'Оберіть час завершення події.'
-      );
-      endTime?.focus();
-      return;
-    }
+
+    coverCard?.classList.toggle(
+      'cover-invalid',
+      !hasImage
+    );
+
+    // =========================
+    // DATE AND TIME VALIDATION
+    // =========================
+
     const eventStartDate =
-      this.parseLocalDateTime(
-        startDate.value,
-        startTime.value
-      );
+      startDate?.value && startTime?.value
+        ? this.parseLocalDateTime(
+          startDate.value,
+          startTime.value
+        )
+        : null;
+
     const eventEndDate =
-      this.parseLocalDateTime(
-        endDate.value,
-        endTime.value
-      );
-    if (!eventStartDate) {
-      alert(
+      endDate?.value && endTime?.value
+        ? this.parseLocalDateTime(
+          endDate.value,
+          endTime.value
+        )
+        : null;
+
+    if (
+      startDate?.value &&
+      startTime?.value &&
+      !eventStartDate
+    ) {
+      markInvalid(
+        startDate,
+        true,
         'Некоректна дата початку події.'
       );
-      return;
+
+      markInvalid(
+        startTime,
+        true,
+        'Перевірте час початку події.'
+      );
     }
-    if (!eventEndDate) {
-      alert(
+
+    if (
+      endDate?.value &&
+      endTime?.value &&
+      !eventEndDate
+    ) {
+      markInvalid(
+        endDate,
+        true,
         'Некоректна дата завершення події.'
       );
-      return;
-    }
-    if (
-      eventEndDate.getTime() <=
-      eventStartDate.getTime()
-    ) {
-      alert(
-        'Дата та час завершення події повинні бути пізніше дати та часу початку.'
+
+      markInvalid(
+        endTime,
+        true,
+        'Перевірте час завершення події.'
       );
-      return;
     }
+
+    // Конец события должен быть позже начала.
+    if (eventStartDate && eventEndDate) {
+      if (
+        eventEndDate.getTime() <=
+        eventStartDate.getTime()
+      ) {
+        markInvalid(
+          endDate,
+          true,
+          'Дата завершення повинна бути пізніше дати початку.'
+        );
+
+        markInvalid(
+          endTime,
+          true,
+          'Час завершення повинен бути пізніше часу початку.'
+        );
+      }
+    }
+
+    // =========================
+    // CAPACITY VALIDATION
+    // =========================
 
     const capacityValue =
       capacityInput?.value.trim() ?? '';
 
-    let capacity:
-      number | null = null;
+    const capacityValid =
+      /^\d{1,8}$/.test(capacityValue) &&
+      Number.isInteger(Number(capacityValue)) &&
+      Number(capacityValue) > 0;
 
-    if (
-      capacityValue !== ''
-    ) {
-      const parsedCapacity =
-        Number(capacityValue);
-      if (
-        !Number.isInteger(
-          parsedCapacity
-        ) ||
-        parsedCapacity <= 0
-      ) {
-        alert(
-          'Кількість учасників повинна бути цілим числом більше 0.'
-        );
-        capacityInput?.focus();
-        return;
-      }
-      capacity =
-        parsedCapacity;
-    }
-    const isPaid =
-      priceType?.value ===
-      'paid';
+    markInvalid(
+      capacityInput,
+      !capacityValid,
+      !capacityValue
+        ? 'Введіть місткість події.'
+        : 'Місткість повинна бути цілим числом від 1 до 99 999 999.'
+    );
+
+    const capacity = capacityValid
+      ? Number(capacityValue)
+      : null;
+
+    // =========================
+    // PRICE VALIDATION
+    // =========================
+
     let price = 0;
+
     if (isPaid) {
       const priceValue =
-        priceInput?.value.trim() ??
-        '';
-      if (
-        priceValue === ''
-      ) {
-        alert(
-          'Введіть вартість квитка.'
-        );
-        priceInput?.focus();
-        return;
+        priceInput?.value.trim().replace(',', '.') ?? '';
+
+      const priceValid =
+        /^\d+(?:\.\d{1,2})?$/.test(priceValue) &&
+        Number.isFinite(Number(priceValue)) &&
+        Number(priceValue) > 0;
+
+      markInvalid(
+        priceInput,
+        !priceValid,
+        !priceValue
+          ? 'Введіть вартість квитка.'
+          : 'Ціна повинна бути більше 0 і містити максимум два знаки після коми.'
+      );
+
+      if (priceValid) {
+        price = Number(priceValue);
       }
-      const parsedPrice =
-        Number(priceValue);
-      if (
-        !Number.isFinite(
-          parsedPrice
-        ) ||
-        parsedPrice <= 0
-      ) {
-        alert(
-          'Вартість квитка повинна бути більше 0.'
-        );
-        priceInput?.focus();
-
-        return;
-      }
-
-
-      price =
-        parsedPrice;
+    } else {
+      this.setFieldInvalid(priceInput, false);
+      this.setFieldError(priceInput, '');
     }
 
+    // Не сохраняем событие при наличии ошибок.
+    if (hasErrors) {
+      return;
+    }
 
     // =========================
     // COMMON DATA
     // =========================
 
     const eventStartValue =
-      `${startDate.value}T${startTime.value}`;
+      `${startDate!.value}T${startTime!.value}`;
 
     const eventEndValue =
-      `${endDate.value}T${endTime.value}`;
+      `${endDate!.value}T${endTime!.value}`;
 
-
-    const eventLocation =
-      this.selectedLocation ||
-      'Місце не вказано';
-
-
-    const eventAddress =
-      addressInput?.value.trim() ??
-      '';
-
-
-    const eventDescription =
-      description?.value.trim() ??
-      '';
-
+    const eventAddress = addressValue;
+    const eventDescription = descriptionValue;
 
     const eventTimezone =
       this.editingEventId !== null
@@ -2361,64 +2538,42 @@ export class App implements OnInit {
         )
         : 'Europe/Warsaw';
 
-
-    // Поле approvalRequired залишається лише для сумісності з backend.
-    // У формі воно більше не використовується.
     const approvalRequired = false;
 
-
-    // =====================================================
+    // =========================
     // EDIT MODE
-    // =====================================================
+    // =========================
 
-    if (
-      this.editingEventId !==
-      null
-    ) {
-
-      const eventId =
-        this.editingEventId;
+    if (this.editingEventId !== null) {
+      const eventId = this.editingEventId;
 
       const wasPublished =
-        this.events.find(item => item.id === eventId)?.published ?? false;
-
+        this.events.find(
+          item => item.id === eventId
+        )?.published ?? false;
 
       try {
-
         await this.updateEventOnServer(
           eventId,
           {
             eventName,
 
-            startTime:
-              eventStartValue,
+            startTime: eventStartValue,
+            endTime: eventEndValue,
 
-            endTime:
-              eventEndValue,
+            location: eventLocation,
+            address: eventAddress,
+            description: eventDescription,
 
-            location:
-              eventLocation,
-
-            address:
-              eventAddress,
-
-            description:
-              eventDescription,
-
-            timezone:
-              eventTimezone,
+            timezone: eventTimezone,
 
             capacity,
-
             approvalRequired,
 
             price,
+            currency: this.ticketCurrency,
 
-            currency:
-              this.ticketCurrency,
-
-            imageUrl:
-              this.eventImageUrl
+            imageUrl: this.eventImageUrl
           }
         );
 
@@ -2429,9 +2584,7 @@ export class App implements OnInit {
           );
         }
 
-
         await this.loadEventsFromServer();
-
 
         this.addNotification(
           'event_changed',
@@ -2440,34 +2593,19 @@ export class App implements OnInit {
           eventId
         );
 
-
-        if (
-          eventEndDate.getTime() <
-          Date.now()
-        ) {
-
-          this.selectedEvents =
-            'past';
-
+        if (eventEndDate!.getTime() < Date.now()) {
+          this.selectedEvents = 'past';
         } else {
-
-          this.selectedEvents =
-            'future';
+          this.selectedEvents = 'future';
         }
 
-
-        this.editingEventId =
-          null;
-
+        this.editingEventId = null;
 
         this.clearCreateEventForm();
 
-
         this.openEvents();
 
-
       } catch (error) {
-
         console.error(
           'Update event error:',
           error
@@ -2480,50 +2618,34 @@ export class App implements OnInit {
         );
       }
 
-
       return;
     }
 
-
-    // =====================================================
+    // =========================
     // CREATE MODE
-    // =====================================================
+    // =========================
 
     try {
-
       const createdEvent =
         await this.createEventOnServer({
           eventName,
 
-          startTime:
-            eventStartValue,
+          startTime: eventStartValue,
+          endTime: eventEndValue,
 
-          endTime:
-            eventEndValue,
+          location: eventLocation,
+          address: eventAddress,
+          description: eventDescription,
 
-          location:
-            eventLocation,
-
-          address:
-            eventAddress,
-
-          description:
-            eventDescription,
-
-          timezone:
-            eventTimezone,
+          timezone: eventTimezone,
 
           capacity,
-
           approvalRequired,
 
           price,
+          currency: this.ticketCurrency,
 
-          currency:
-            this.ticketCurrency,
-
-          imageUrl:
-            this.eventImageUrl
+          imageUrl: this.eventImageUrl
         });
 
       if (this.eventPublished) {
@@ -2535,35 +2657,17 @@ export class App implements OnInit {
 
       await this.loadEventsFromServer();
 
-
-      if (
-        eventEndDate.getTime() <
-        Date.now()
-      ) {
-
-        this.selectedEvents =
-          'past';
-
+      if (eventEndDate!.getTime() < Date.now()) {
+        this.selectedEvents = 'past';
       } else {
-
-        this.selectedEvents =
-          'future';
+        this.selectedEvents = 'future';
       }
-
 
       this.clearCreateEventForm();
 
-
-      // сразу открываем Події
-
       this.openEvents();
 
-
-      // Стан уже синхронізовано з PostgreSQL вище.
-
-
     } catch (error) {
-
       console.error(
         'Create event error:',
         error
@@ -2576,6 +2680,59 @@ export class App implements OnInit {
       );
     }
   }
+
+  private setFieldError(
+    input: HTMLInputElement | null,
+    message: string
+  ): void {
+    if (!input) {
+      return;
+    }
+
+    const wrapper = input.closest(
+      '.price-selects, .capacity-wrapper'
+    ) as HTMLElement | null;
+
+    if (!wrapper) {
+      return;
+    }
+
+    let errorElement = wrapper.querySelector(
+      '.field-error-message'
+    ) as HTMLSpanElement | null;
+
+    if (!message) {
+      errorElement?.remove();
+      return;
+    }
+
+    if (!errorElement) {
+      errorElement = document.createElement('span');
+      errorElement.className = 'field-error-message';
+      wrapper.appendChild(errorElement);
+    }
+
+    errorElement.textContent = message;
+
+    Object.assign(errorElement.style, {
+      display: 'block',
+      width: 'min(320px, 100%)',
+      maxWidth: 'none',
+      boxSizing: 'border-box',
+      margin: '7px 0 12px',
+      padding: '0',
+      color: '#e53935',
+      fontSize: '15px',
+      fontWeight: '600',
+      lineHeight: '1.5',
+      whiteSpace: 'normal',
+      overflow: 'visible',
+      overflowWrap: 'break-word',
+      textAlign: 'left'
+    });
+  }
+
+
   getNotificationRecipients(): string[] {
     const recipients: string[] = []
     for (const user of this.registeredUsers) {
@@ -3960,11 +4117,13 @@ export class App implements OnInit {
     // Значення ціни не конвертується і не перераховується.
     this.ticketCurrency = select.value;
   }
+
   async openPoster(): Promise<void> {
 
     this.selectedPosterEvents = 'future';
 
-    void this.loadPublicEventsFromServer();
+    // Сначала полностью загружаем опубликованные мероприятия
+    await this.loadPublicEventsFromServer();
 
     this.hide('publicPosterHeader');
 
@@ -3973,17 +4132,17 @@ export class App implements OnInit {
 
     this.switchAppPage('poster-page');
 
-    const topbar =
-      this.getEl('topbar');
+    const topbar = this.getEl('topbar');
 
     if (topbar) {
-      topbar.className =
-        'topbar events-topbar';
+      topbar.className = 'topbar events-topbar';
       topbar.style.display = 'flex';
       topbar.style.visibility = 'visible';
     }
-    this.cdr.detectChanges()
+
+    this.cdr.detectChanges();
   }
+
   openWaitingListForm(eventId: string): void {
 
     const event = this.findEventById(eventId);

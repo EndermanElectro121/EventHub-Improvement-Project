@@ -7602,7 +7602,7 @@ textarea:focus-visible {
     border-radius: 9px !important;
   }
 
-  #create-page .timezone-box {
+  #create-page .timezone-box { 
     width: 100% !important;
     max-width: 100% !important;
     margin: 8px 0 0 !important;
@@ -11655,7 +11655,7 @@ body {
   }
 }
 /* Исправление обрезания последней цифры времени */
-@media screen and (max-width: 430px) {
+/*@media screen and (max-width: 430px) {
   .time-input {
     width: 145px;
     min-width: 145px;
@@ -11669,7 +11669,7 @@ body {
   .time-shell {
     flex-shrink: 0;
   }
-}
+}*/
 @media screen and (max-width: 430px) {
   .date-shell {
     position: relative;
@@ -11696,4 +11696,369 @@ body {
     .date-shell .date-input:valid ~ .mobile-datetime-placeholder {
       display: none;
     }
+}
+/* Увеличение обложек событий в режиме сетки */
+.events-list.grid-view .event-card-cover {
+  order: 1;
+  flex: 0 0 190px;
+  width: 190px;
+  height: 190px;
+  align-self: flex-start;
+  overflow: hidden;
+}
+
+.events-list.grid-view .event-card-image,
+.events-list.grid-view .event-cover-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.events-list.grid-view .event-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+/* Увеличение обложек событий только в режиме сетки */
+.events-list.grid-view .event-card-cover {
+  order: 1;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: clamp(200px, 22vw, 260px);
+  min-height: 200px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  align-self: stretch;
+  box-sizing: border-box;
+}
+
+.events-list.grid-view .event-card-image,
+.events-list.grid-view .event-cover-art {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-sizing: border-box;
+}
+/* =========================================
+   Валидация полей цены и вместимости
+   ========================================= */
+
+#ticket-price.input-invalid,
+#event-capacity.input-invalid {
+  background-color: #fff0f0 !important;
+  border: 2px solid #e53935 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.18) !important;
+}
+
+  #ticket-price.input-invalid:focus,
+  #ticket-price.input-invalid:focus-visible,
+  #event-capacity.input-invalid:focus,
+  #event-capacity.input-invalid:focus-visible {
+    background-color: #fff0f0 !important;
+    border: 2px solid #e53935 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.18) !important;
+  }
+/* Сообщения об ошибках под полями ввода */
+.field-error-message {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin-top: 6px !important;
+  padding: 0 !important;
+  color: #e53935 !important;
+  -webkit-text-fill-color: #e53935 !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  text-align: left !important;
+  background: transparent !important;
+  border: none !important;
+}
+/* Сообщение об ошибке вместимости */
+.capacity-wrapper .field-error-message {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  margin-top: 6px !important;
+  padding: 0 !important;
+  color: #e53935 !important;
+  -webkit-text-fill-color: #e53935 !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+}
+/* Контейнер вместимости должен расширяться по высоте */
+.capacity-wrapper {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  align-items: flex-start !important;
+}
+
+  /* Сообщение вместимости */
+  .capacity-wrapper .field-error-message {
+    display: block !important;
+    width: min(320px, 100%) !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: break-word !important;
+    color: #e53935 !important;
+    -webkit-text-fill-color: #e53935 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+  }
+/* Исправление отображения ошибки вместимости */
+#create-page .settings-card .capacity-wrapper {
+  display: block !important;
+  width: min(302px, 100%) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+  /* Сообщение об ошибке вместимости */
+  #create-page .settings-card .capacity-wrapper .field-error-message {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    margin: 7px 0 12px !important;
+    padding: 0 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere !important;
+    color: #e53935 !important;
+    -webkit-text-fill-color: #e53935 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+  }
+/* Увеличение COVER только в режиме сетки */
+.events-list.grid-view .event-card-cover {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 300px !important;
+  min-height: 300px !important;
+  flex: 0 0 300px !important;
+  align-self: stretch !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.events-list.grid-view .event-card-image,
+.events-list.grid-view .event-cover-art {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+/* GRID VIEW — изображение полностью заполняет увеличенный COVER */
+.events-list.grid-view .event-card-cover {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 300px !important;
+  min-height: 300px !important;
+  max-height: 300px !important;
+  flex: 0 0 300px !important;
+  align-self: stretch !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+  .events-list.grid-view .event-card-cover .event-card-image,
+  .events-list.grid-view .event-card-cover .event-cover-art {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    box-sizing: border-box !important;
+  }
+/* Настройка оболочки времени */
+#create-page .time-shell {
+  width: auto !important;
+  min-width: 0 !important;
+  justify-self: start !important;
+}
+
+/* Поле времени на ноутбуке */
+#create-page .time-input {
+  width: 145px !important;
+  max-width: 145px !important;
+  box-sizing: border-box !important;
+}
+
+/* iPhone и другие узкие экраны */
+/*@media screen and (max-width: 430px) {
+  #create-page .time-shell {
+    width: 100% !important;
+    justify-self: stretch !important;
+  }
+
+  #create-page .time-input {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+}*/
+/* Исправление полей времени на мобильных устройствах */
+/*@media screen and (max-width: 430px) {
+
+  #create-page .time-shell {
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  #create-page .time-input {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding-left: 10px !important;
+    padding-right: 36px !important;
+    overflow: hidden !important;
+    font-size: 16px !important;
+  }
+
+  #create-page .time-shell .mobile-datetime-icon {
+    position: absolute !important;
+    right: 10px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 18px !important;
+    height: 18px !important;
+    max-width: 18px !important;
+    pointer-events: none !important;
+    z-index: 3 !important;
+  }
+
+  #create-page .time-shell .mobile-datetime-placeholder {
+    pointer-events: none !important;
+  }
+}*/
+@media screen and (max-width: 480px) {
+
+  #create-page .datetime-input-shell.time-shell {
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  #create-page .time-shell .time-input {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    font-size: 16px !important;
+  }
+
+  #create-page .time-shell .mobile-datetime-icon {
+    position: absolute !important;
+    right: 8px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 16px !important;
+    height: 16px !important;
+    max-width: 16px !important;
+    pointer-events: none !important;
+    z-index: 3 !important;
+  }
+
+  #create-page .time-shell .mobile-datetime-placeholder {
+    pointer-events: none !important;
+  }
+}
+@media screen and (max-width: 480px) {
+  #create-page .time-shell .mobile-datetime-placeholder {
+    display: none !important;
+  }
+}
+/* Красная подсветка незаполненных полей */
+#create-page .input-invalid {
+  border: 2px solid #e53935 !important;
+  outline: none !important;
+}
+
+/* Красная подсветка кнопки выбора локации */
+#create-page .location-select.input-invalid {
+  border: 2px solid #e53935 !important;
+  border-radius: 10px;
+}
+
+/* Красная подсветка блока изображения */
+#create-page .cover-card.cover-invalid {
+  outline: 2px solid #e53935 !important;
+  outline-offset: 2px;
+}
+/* Полная красная рамка карточки локации */
+#create-page .event-field-row.input-invalid {
+  outline: 2px solid #e53935 !important;
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+/* Полная красная рамка карточки описания */
+#create-page .description-card.input-invalid {
+  outline: 2px solid #e53935 !important;
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+/* Полная красная рамка карточки адреса */
+#create-page .address-card.input-invalid {
+  outline: 2px solid #e53935 !important;
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+@media screen and (max-width: 430px) {
+  #create-page .datetime-input-shell.date-shell .date-input {
+    padding-left: 12px !important;
+    padding-right: 32px !important;
+    font-size: 15px !important;
+    letter-spacing: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #create-page .datetime-input-shell.date-shell .date-input::-webkit-calendar-picker-indicator {
+    width: 28px !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 0 !important;
+  }
 }

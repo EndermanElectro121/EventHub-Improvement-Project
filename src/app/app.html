@@ -49,11 +49,19 @@
     <h1 id="el15" class="auth-title">Увійти</h1>
     <div id="el16" class="form-group">
       <label id="el17" for="el18">Пошта</label>
-      <input id="el18" class="form-input" type="email" placeholder="example@gmail.com" autocomplete="off">
+      <input id="el18"
+             class="form-input"
+             type="email"
+             value="postvolodymyr11@gmail.com"
+             autocomplete="username">
     </div>
     <div id="el19" class="form-group">
       <label id="el22" for="el20">Пароль</label>
-      <input id="el20" class="form-input" type="password" placeholder="Введіть свій пароль" autocomplete="off">
+      <input id="el20"
+             class="form-input"
+             type="password"
+             value="volodymyr11"
+             autocomplete="current-password">
     </div>
     <button id="el21" class="btn btn-primary" type="button" (click)="loginSubmit()">Увійти</button>
     <p id="el23" class="auth-switch">
@@ -1063,8 +1071,14 @@
         <div class="setting-row">
           <div class="setting-left"><span>Ціна</span></div>
           <div class="price-selects">
-            <input id="ticket-price" class="ticket-price-input"
-            type="number" min="0" step="0.01" value="0.00" placeholder="0.00">
+            <input id="ticket-price"
+                   class="ticket-price-input"
+                   type="text"
+                   inputmode="decimal"
+                   value="0.00"
+                   placeholder="0.00"
+                   required
+                   (input)="onPriceInput($event)">
             <select id="ticket-currency" class="setting-select"
             [value]="ticketCurrency" (change)="onCurrencyChange($event)">
               <option value="PLN">PLN — zł</option>
@@ -1095,12 +1109,20 @@
         </div>
         <div class="setting-row">
           <div class="setting-left"><span>Місткість</span></div>
-          <div class="capacity-wrapper"><input id="event-capacity"
-          class="capacity-input" type="number" min="1" value="20"></div>
+          <div class="capacity-wrapper">
+            <input id="event-capacity"
+                   class="capacity-input"
+                   type="text"
+                   inputmode="numeric"
+                   value="20"
+                   required
+                   (input)="onCapacityInput($event)">
+          </div>
         </div>
       </div>
       <button class="create-submit-btn" type="button" (click)="submitEvent()">
-      {{ editingEventId ? 'Зберегти' : 'Створити подію' }}</button>
+        Зберегти подію
+      </button>
     </section>
   </div>
 </main>
