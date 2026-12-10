@@ -1,4 +1,5 @@
 
+import '@angular/compiler';
 // @vitest-environment jsdom
 import {
   beforeEach,

@@ -556,29 +556,25 @@ export class App implements OnInit {
     }
   }
   onDateTimeShellClick(event: MouseEvent, inputId: string): void {
-  if (!window.matchMedia('(max-width: 768px)').matches) {
-    return;
+    if (!window.matchMedia('(max-width: 768px)').matches) {
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const input = document.getElementById(inputId) as HTMLInputElement | null;
+
+    if (!input) {
+      return;
+    }
+
+    try {
+      input.showPicker();
+    } catch (error) {
+      console.error('Не удалось открыть системный календарь:', error);
+    }
   }
-
-  const target = event.target as HTMLElement;
-
-  const icon = target.closest('.mobile-datetime-icon');
-
-  if (!icon) {
-    return;
-  }
-
-  event.preventDefault();
-  event.stopPropagation();
-
-  const input = document.getElementById(inputId) as HTMLInputElement | null;
-
-  if (!input) {
-    return;
-  }
-
-  input.showPicker();
-  } 
   openDateTimePicker(inputId: string): void {
     console.log('Нажатие на иконку:', inputId);
 
@@ -1178,6 +1174,8 @@ export class App implements OnInit {
   ): void {
 
     const appPages = [
+      'auth-page',
+      'entry-page',
       'events-page',
       'poster-page',
       'create-page',

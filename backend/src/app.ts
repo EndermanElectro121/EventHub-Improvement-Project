@@ -7,6 +7,7 @@ import registrationRoutes from "./routes/registration.routes.js";
 import reviewRoutes from "./routes/review.routes.js";
 import calendarRoutes from "./routes/calendar.routes.js";
 import { errorMiddleware } from "./middleware/error.middleware.js";
+import userRoutes from "./routes/users.routes.js";
 const app = express();
 app.use(
   cors({
@@ -37,6 +38,7 @@ app.use("/api/events", eventStatusRoutes);
 app.use("/api/events", registrationRoutes);
 app.use("/api/events", reviewRoutes);
 app.use("/api/calendars", calendarRoutes);
+app.use("/api/users", userRoutes);
 app.use((req, res) => {
   res.status(404).json({
     success: false,
