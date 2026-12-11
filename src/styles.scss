@@ -12105,26 +12105,11 @@ body {
 /* Горизонтальная ориентация */
 /* Исправление положения иконок времени в горизонтальной ориентации */
 @media (hover: none) and (pointer: coarse) and (orientation: landscape) {
-  #create-page .datetime-input-shell.time-shell {
-    position: relative !important;
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-    overflow: visible !important;
-  }
-
-  #create-page .time-shell .time-input {
-    display: block !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  #create-page .time-shell > .mobile-datetime-icon {
+  #create-page .datetime-input-shell .mobile-datetime-icon {
     position: absolute !important;
-    left: auto !important;
-    right: 38px !important;
     top: 50% !important;
+    right: 12px !important;
+    left: auto !important;
     bottom: auto !important;
     transform: translateY(-50%) !important;
     width: 18px !important;
@@ -12132,24 +12117,14 @@ body {
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
-    z-index: 20 !important;
-    pointer-events: none !important;
+    z-index: 5 !important;
+    pointer-events: auto !important;
   }
 
-  #create-page .time-shell > .mobile-datetime-placeholder {
-    position: absolute !important;
-    left: 12px !important;
-    right: 65px !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    pointer-events: none !important;
-  }
-
-  #create-page .time-shell:has(input:valid) > .mobile-datetime-placeholder {
-    display: none !important;
+  #create-page .datetime-input-shell.time-shell {
+    position: relative !important;
   }
 }
-
 /* Вертикальная ориентация */
 @media (hover: none) and (pointer: coarse) and (orientation: portrait) {
   #create-page .datetime-input-shell.time-shell {
