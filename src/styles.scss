@@ -12099,5 +12099,63 @@ body {
     display: none !important;
   }
 }
+/* Настройка полей даты и времени на телефонах */
+
+/* Горизонтальная ориентация */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  #create-page .datetime-input-shell.time-shell {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #create-page .time-shell .mobile-datetime-placeholder {
+    left: 12px !important;
+    right: 55px !important;
+    top: 50% !important;
+    transform: translateY(-50%);
+    white-space: nowrap;
+  }
+
+  #create-page .time-shell .mobile-datetime-icon {
+    right: 12px !important;
+    top: 50% !important;
+    width: 18px !important;
+    height: 18px !important;
+    transform: translateY(-50%);
+  }
+}
+
+/* Вертикальная ориентация */
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  #create-page .time-shell {
+    position: relative !important;
+  }
+
+  #create-page .time-shell .mobile-datetime-placeholder {
+    position: absolute !important;
+    left: 12px !important;
+    right: auto !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  #create-page .time-shell .mobile-datetime-icon {
+    right: 12px !important;
+    top: 50% !important;
+    width: 18px !important;
+    height: 18px !important;
+    transform: translateY(-50%) !important;
+  }
+
+  #create-page .time-shell:has(input:valid) .mobile-datetime-placeholder {
+    display: none !important;
+  }
+}
 
 
