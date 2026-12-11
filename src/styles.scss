@@ -12062,3 +12062,23 @@ body {
     opacity: 0 !important;
   }
 }
+
+/* Исправление даты и времени в горизонтальной ориентации */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  #create-page .datetime-input-shell .mobile-datetime-placeholder {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  #create-page .datetime-input-shell .mobile-datetime-icon {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  #create-page .datetime-input-shell:has(input:valid) .mobile-datetime-placeholder {
+    display: none !important;
+  }
+}
+
