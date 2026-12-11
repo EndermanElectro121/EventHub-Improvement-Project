@@ -12102,6 +12102,7 @@ body {
 /* Настройка полей даты и времени на телефонах */
 
 /* Горизонтальная ориентация */
+/* Горизонтальная ориентация */
 @media (hover: none) and (pointer: coarse) and (orientation: landscape) {
   #create-page .datetime-input-shell.time-shell {
     position: relative !important;
@@ -12127,7 +12128,7 @@ body {
   #create-page .time-shell .mobile-datetime-icon {
     position: absolute !important;
     left: auto !important;
-    right: 32px !important;
+    right: 8px !important;
     top: 50% !important;
     width: 18px !important;
     height: 18px !important;
@@ -12187,5 +12188,3 @@ body {
     display: none !important;
   }
 }
-
-
