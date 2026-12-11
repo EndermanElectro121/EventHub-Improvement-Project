@@ -12182,3 +12182,29 @@ body {
     box-sizing: border-box !important;
   }
 }
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  #create-page .date-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  #create-page .date-row .date-shell {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+
+  #create-page .date-row .time-shell {
+    flex: 0 1 130px !important;
+    width: 130px !important;
+    min-width: 130px !important;
+    max-width: 130px !important;
+    box-sizing: border-box !important;
+  }
+
+  #create-page .time-shell .time-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
