@@ -12203,3 +12203,98 @@ body {
     box-sizing: border-box !important;
   }
 }
+@media (hover: none) and (pointer: coarse) and (min-width: 600px) {
+  #create-page .time-shell input[type="time"]::-webkit-calendar-picker-indicator {
+    display: none !important;
+    opacity: 0 !important;
+  }
+}
+@media (hover: none) and (pointer: coarse) and (max-width: 600px), (hover: none) and (pointer: coarse) and (min-width: 1200px) {
+
+  #create-page .date-shell .date-input:invalid::-webkit-datetime-edit {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+    #create-page .date-shell .date-input::-webkit-calendar-picker-indicator {
+    opacity: 0 !important;
+  }
+}
+@media (hover: none) and (pointer: coarse) and (max-width: 600px), (hover: none) and (pointer: coarse) and (min-width: 1200px) {
+
+  #create-page .time-shell .time-input:invalid::-webkit-datetime-edit {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+}
+/* Убираем дублирующуюся системную иконку календаря */
+@media (hover: none) and (pointer: coarse) and (min-width: 1200px) {
+  #create-page .date-shell .date-input::-webkit-calendar-picker-indicator {
+    display: none !important;
+    opacity: 0 !important;
+    -webkit-appearance: none !important;
+  }
+}
+
+/* Расстояние между полями */
+/* Расстояние между полями и скругления */
+/* Расстояние между полями и скругления */
+#create-page .datetime-input-shell.date-shell,
+#create-page .datetime-input-shell.time-shell {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+#create-page .datetime-input-shell.date-shell {
+  margin-right: 8px !important;
+}
+
+#create-page .datetime-input-shell.date-shell .date-input,
+#create-page .datetime-input-shell.time-shell .time-input {
+  border-radius: 10px !important;
+}
+
+/* Планшеты */
+/* Планшеты: ширина и скругление поля времени */
+/*@media (hover: none) and (pointer: coarse) and (min-width: 600px) and (max-width: 1199px) {
+  #create-page .datetime-input-shell.time-shell {
+    width: 140px !important;
+    min-width: 140px !important;
+    max-width: 140px !important;
+    flex: 0 0 140px !important;
+    box-sizing: border-box !important;
+  }
+
+  #create-page .datetime-input-shell.time-shell .time-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    border: inherit !important;
+    border-radius: inherit !important;
+    box-sizing: border-box !important;
+  }
+}*/
+/* Планшеты: скругления и ширина поля времени */
+@media (hover: none) and (pointer: coarse) and (min-width: 600px) and (max-width: 1199px) {
+
+  #create-page .datetime-input-shell.date-shell,
+  #create-page .datetime-input-shell.time-shell,
+  #create-page .datetime-input-shell.date-shell .date-input,
+  #create-page .datetime-input-shell.time-shell .time-input {
+    border-radius: 10px !important;
+  }
+
+  #create-page .datetime-input-shell.time-shell {
+    width: 150px !important;
+    min-width: 150px !important;
+    max-width: 150px !important;
+    flex: 0 0 150px !important;
+    box-sizing: border-box !important;
+  }
+
+  #create-page .datetime-input-shell.time-shell .time-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
