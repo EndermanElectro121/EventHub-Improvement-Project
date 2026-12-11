@@ -12168,16 +12168,15 @@ body {
 }
 @media (hover: none) and (pointer: coarse) and (orientation: landscape) {
   #create-page .datetime-input-shell.time-shell {
-    width: 100% !important;
-    min-width: 100% !important;
-    max-width: 100% !important;
-    flex: 1 1 0 !important;
+    width: calc(100% + 12px) !important;
+    min-width: 0 !important;
+    max-width: none !important;
     box-sizing: border-box !important;
   }
 
   #create-page .time-shell .time-input {
     width: 100% !important;
-    min-width: 100% !important;
+    min-width: 0 !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
   }
