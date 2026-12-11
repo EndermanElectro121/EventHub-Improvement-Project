@@ -12111,50 +12111,41 @@ body {
     width: 100% !important;
     min-width: 0 !important;
     box-sizing: border-box !important;
-    overflow: hidden !important;
+    overflow: visible !important;
   }
 
   #create-page .time-shell .time-input {
-    position: relative !important;
     display: block !important;
     width: 100% !important;
     box-sizing: border-box !important;
   }
 
-  #create-page .time-shell .mobile-datetime-icon {
+  #create-page .time-shell > .mobile-datetime-icon {
     position: absolute !important;
     left: auto !important;
-    right: 40px !important;
+    right: 38px !important;
     top: 50% !important;
     bottom: auto !important;
     transform: translateY(-50%) !important;
     width: 18px !important;
     height: 18px !important;
-    max-width: 18px !important;
-    max-height: 18px !important;
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
-    z-index: 10 !important;
-    pointer-events: auto !important;
+    z-index: 20 !important;
+    pointer-events: none !important;
   }
 
-  #create-page .time-shell .mobile-datetime-placeholder {
+  #create-page .time-shell > .mobile-datetime-placeholder {
     position: absolute !important;
     left: 12px !important;
     right: 65px !important;
     top: 50% !important;
-    bottom: auto !important;
     transform: translateY(-50%) !important;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    z-index: 3 !important;
     pointer-events: none !important;
-    white-space: nowrap !important;
   }
 
-  #create-page .time-shell:has(input:valid) .mobile-datetime-placeholder {
+  #create-page .time-shell:has(input:valid) > .mobile-datetime-placeholder {
     display: none !important;
   }
 }
