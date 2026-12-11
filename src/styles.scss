@@ -12118,11 +12118,16 @@ body {
   }
 
   #create-page .time-shell .mobile-datetime-icon {
+    position: absolute !important;
     right: 12px !important;
     top: 50% !important;
     width: 18px !important;
     height: 18px !important;
-    transform: translateY(-50%);
+    transform: translateY(-50%) !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 5;
   }
 }
 
