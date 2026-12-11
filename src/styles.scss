@@ -12062,23 +12062,37 @@ body {
     opacity: 0 !important;
   }
 }
-
 /* Исправление даты и времени в горизонтальной ориентации */
 @media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  #create-page .datetime-input-shell {
+    position: relative;
+  }
+
   #create-page .datetime-input-shell .mobile-datetime-placeholder {
-    display: block !important;
+    display: flex !important;
+    align-items: center;
     visibility: visible !important;
     opacity: 1 !important;
+    z-index: 3;
+    pointer-events: none;
   }
 
   #create-page .datetime-input-shell .mobile-datetime-icon {
+    position: absolute !important;
     display: block !important;
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
     visibility: visible !important;
     opacity: 1 !important;
+    z-index: 5;
+    pointer-events: auto;
   }
 
   #create-page .datetime-input-shell:has(input:valid) .mobile-datetime-placeholder {
     display: none !important;
   }
 }
+
 
