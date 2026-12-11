@@ -556,7 +556,11 @@ export class App implements OnInit {
     }
   }
   onDateTimeShellClick(event: MouseEvent, inputId: string): void {
-    if (!window.matchMedia('(max-width: 768px)').matches) {
+    const isMobileOrTablet = window.matchMedia(
+      '(max-width: 768px), (hover: none) and (pointer: coarse) and (min-width: 769px)'
+    ).matches;
+
+    if (!isMobileOrTablet) {
       return;
     }
 
@@ -572,7 +576,7 @@ export class App implements OnInit {
     try {
       input.showPicker();
     } catch (error) {
-      console.error('Не удалось открыть системный календарь:', error);
+      console.error('Не удалось открыть системный календарь или часы:', error);
     }
   }
   openDateTimePicker(inputId: string): void {

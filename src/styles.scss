@@ -12298,3 +12298,27 @@ body {
     box-sizing: border-box !important;
   }
 }
+/* Жирное начертание выбранных даты и времени */
+#create-page .datetime-input-shell input[type="date"],
+#create-page .datetime-input-shell input[type="time"] {
+  font-weight: 700 !important;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Жирное начертание текста внутри полей Chrome */
+#create-page .datetime-input-shell input[type="date"]::-webkit-datetime-edit,
+#create-page .datetime-input-shell input[type="time"]::-webkit-datetime-edit {
+  font-weight: 700 !important;
+}
+
+/* Отдельные части даты и времени */
+#create-page .datetime-input-shell input::-webkit-datetime-edit-fields-wrapper,
+#create-page .datetime-input-shell input::-webkit-datetime-edit-text,
+#create-page .datetime-input-shell input::-webkit-datetime-edit-month-field,
+#create-page .datetime-input-shell input::-webkit-datetime-edit-day-field,
+#create-page .datetime-input-shell input::-webkit-datetime-edit-year-field,
+#create-page .datetime-input-shell input::-webkit-datetime-edit-hour-field,
+#create-page .datetime-input-shell input::-webkit-datetime-edit-minute-field,
+#create-page .datetime-input-shell input::-webkit-datetime-edit-ampm-field {
+  font-weight: 700 !important;
+}
