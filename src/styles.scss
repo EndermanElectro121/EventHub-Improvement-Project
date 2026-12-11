@@ -12238,7 +12238,7 @@ body {
 /* Расстояние между полями */
 /* Расстояние между полями и скругления */
 /* Расстояние между полями и скругления */
-#create-page .datetime-input-shell.date-shell,
+/*#create-page .datetime-input-shell.date-shell,
 #create-page .datetime-input-shell.time-shell {
   border-radius: 10px !important;
   overflow: hidden !important;
@@ -12251,7 +12251,7 @@ body {
 #create-page .datetime-input-shell.date-shell .date-input,
 #create-page .datetime-input-shell.time-shell .time-input {
   border-radius: 10px !important;
-}
+}*/
 
 /* Планшеты */
 /* Планшеты: ширина и скругление поля времени */
@@ -12321,4 +12321,68 @@ body {
 #create-page .datetime-input-shell input::-webkit-datetime-edit-minute-field,
 #create-page .datetime-input-shell input::-webkit-datetime-edit-ampm-field {
   font-weight: 700 !important;
+}
+/* Объединение полей даты и времени на всех устройствах */
+#create-page .date-row {
+  column-gap: 0 !important;
+  gap: 0 !important;
+}
+
+#create-page .datetime-input-shell.date-shell {
+  margin-right: 0 !important;
+  border-radius: 10px 0 0 10px !important;
+}
+
+#create-page .datetime-input-shell.time-shell {
+  border-radius: 0 10px 10px 0 !important;
+}
+
+#create-page .datetime-input-shell.date-shell .date-input {
+  border-radius: 10px 0 0 10px !important;
+}
+
+#create-page .datetime-input-shell.time-shell .time-input {
+  border-radius: 0 10px 10px 0 !important;
+}
+/* Исправление расположения даты и времени на Galaxy Tab S4 */
+@media (hover: none) and (pointer: coarse) and (min-width: 600px) and (max-width: 1199px) {
+
+  #create-page .date-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    column-gap: 0 !important;
+  }
+
+  #create-page .datetime-input-shell.date-shell {
+    margin: 0 !important;
+    border-radius: 10px 0 0 10px !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+  }
+
+  #create-page .datetime-input-shell.time-shell {
+    width: 150px !important;
+    min-width: 150px !important;
+    max-width: 150px !important;
+    flex: 0 0 150px !important;
+    margin: 0 !important;
+    border-radius: 0 10px 10px 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #create-page .datetime-input-shell.date-shell .date-input {
+    width: 100% !important;
+    border-radius: 10px 0 0 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  #create-page .datetime-input-shell.time-shell .time-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    border-radius: 0 10px 10px 0 !important;
+    box-sizing: border-box !important;
+  }
 }
