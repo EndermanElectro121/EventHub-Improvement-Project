@@ -1635,6 +1635,10 @@ export class App implements OnInit {
     const email = emailInput?.value.trim() || '';
     const password = passwordInput?.value || '';
     const repeatPassword = repeatPasswordInput?.value || '';
+    if (name.length >= 100) {
+      alert('The name must be 100 characters long—no more, no less.');
+      return;
+    }
     if (password !== repeatPassword) {
       alert('Passwords do not match');
       return;
