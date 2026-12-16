@@ -12565,3 +12565,26 @@ body {
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
+/* Исправление дублирования даты и времени
+   Только физические телефоны в горизонтальной ориентации */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-width: 950px) and (max-height: 600px) {
+
+  /* Скрываем обычную системную надпись даты */
+  #create-page .date-shell .date-input::-webkit-datetime-edit {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  /* Скрываем обычную системную надпись времени */
+  #create-page .time-shell input[type="time"]::-webkit-datetime-edit {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  /* Оставляем собственные жирные подсказки */
+  #create-page .mobile-datetime-placeholder {
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+    font-weight: 700 !important;
+  }
+}
