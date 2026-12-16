@@ -12625,3 +12625,221 @@ body {
     font-weight: 700 !important;
   }
 }
+/* ==========================================
+   ДАТА И ВРЕМЯ — RESPONSIVE / TOUCH DEVICES
+   ========================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+  /* Пустое поле: скрываем системную подсказку браузера */
+  #create-page .date-shell .date-input:invalid::-webkit-datetime-edit,
+  #create-page .time-shell .time-input:invalid::-webkit-datetime-edit {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  /* Заполненное поле: показываем выбранную дату и время */
+  #create-page .date-shell .date-input:valid::-webkit-datetime-edit,
+  #create-page .time-shell .time-input:valid::-webkit-datetime-edit {
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+  }
+
+  /* Собственные жирные подсказки */
+  #create-page .date-shell .date-input:invalid + .mobile-datetime-placeholder,
+  #create-page .time-shell .time-input:invalid + .mobile-datetime-placeholder {
+    display: block !important;
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+    font-weight: 700 !important;
+  }
+
+  /* Убираем подсказки после выбора значения */
+  #create-page .date-shell .date-input:valid + .mobile-datetime-placeholder,
+  #create-page .time-shell .time-input:valid + .mobile-datetime-placeholder {
+    display: none !important;
+  }
+
+  /* Убираем системную иконку календаря */
+  #create-page .date-shell .date-input::-webkit-calendar-picker-indicator {
+    opacity: 0 !important;
+    display: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  /* Оставляем собственную иконку календаря */
+  #create-page .date-shell .mobile-calendar-icon {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Исправление расположения иконок даты и времени
+   на планшетах и других сенсорных устройствах */
+@media (hover: none) and (pointer: coarse) {
+
+  /* Контейнеры полей */
+  #create-page .datetime-input-shell.date-shell,
+  #create-page .datetime-input-shell.time-shell {
+    position: relative !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Иконка календаря */
+  #create-page .date-shell .mobile-calendar-icon {
+    position: absolute !important;
+    top: 50% !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    min-height: 20px !important;
+    max-height: 20px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 3 !important;
+  }
+
+  #create-page .date-shell .mobile-calendar-icon svg,
+  #create-page .date-shell .mobile-calendar-icon img {
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+  }
+
+  /* Иконка часов */
+  #create-page .time-shell .mobile-clock-icon {
+    position: absolute !important;
+    top: 50% !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    min-height: 20px !important;
+    max-height: 20px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 3 !important;
+  }
+
+  #create-page .time-shell .mobile-clock-icon svg,
+  #create-page .time-shell .mobile-clock-icon img {
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+  }
+
+  /* Убираем системную иконку календаря */
+  #create-page .date-shell .date-input::-webkit-calendar-picker-indicator {
+    opacity: 0 !important;
+  }
+
+  /* Оставляем место для пользовательских иконок */
+  #create-page .date-shell .date-input,
+  #create-page .time-shell input[type="time"] {
+    padding-right: 38px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Финальное выравнивание даты, времени и иконок
+   на сенсорных устройствах */
+@media (hover: none) and (pointer: coarse) {
+
+  /* Контейнеры */
+  #create-page .date-shell,
+  #create-page .time-shell {
+    position: relative !important;
+  }
+
+  /* Начальные надписи даты и времени */
+  #create-page .mobile-datetime-placeholder {
+    position: absolute !important;
+    top: 50% !important;
+    left: 12px !important;
+    right: 38px !important;
+    bottom: auto !important;
+    transform: translateY(-55%) !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 20px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 16px !important;
+    line-height: 20px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    pointer-events: none !important;
+    z-index: 2 !important;
+  }
+
+  /* Иконка календаря */
+  #create-page .date-shell .mobile-calendar-icon {
+    top: 50% !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: translateY(-55%) !important;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+  }
+
+  /* Иконка часов */
+  #create-page .time-shell .mobile-clock-icon {
+    top: 50% !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: translateY(-55%) !important;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+  }
+
+  /* Размер самих изображений иконок */
+  #create-page .mobile-calendar-icon svg,
+  #create-page .mobile-calendar-icon img,
+  #create-page .mobile-clock-icon svg,
+  #create-page .mobile-clock-icon img {
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+  }
+}
+/* Исправление обрезания последней цифры времени
+   на телефонах и в Responsive-эмуляции */
+@media (hover: none) and (pointer: coarse) and (max-width: 600px) {
+
+  #create-page .time-shell input[type="time"] {
+    padding-left: 10px !important;
+    padding-right: 6px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    font-size: 16px !important;
+    white-space: nowrap !important;
+  }
+
+  #create-page .time-shell .mobile-clock-icon {
+    right: 8px !important;
+  }
+}
