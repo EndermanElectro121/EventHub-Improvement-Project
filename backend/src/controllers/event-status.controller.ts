@@ -1,6 +1,8 @@
+
 import type { Response } from "express";
 import type { AuthRequest } from "../middleware/auth.middleware.js";
 import { setEventPublished } from "../services/event-status.service.js";
+import logger from "../logger.js";
 
 export async function updateStatus(
   req: AuthRequest,
@@ -53,7 +55,14 @@ export async function updateStatus(
       event,
     });
   } catch (error) {
-    console.error("[EVENT STATUS ERROR]", error);
+    logger.error("Event status update error", {
+      errorMessage: error instanceof Error
+        ? error.message
+        : String(error),
+      stack: error instanceof Error
+        ? error.stack
+        : "Stack trace unavailable"
+    });
 
     res.status(500).json({
       success: false,

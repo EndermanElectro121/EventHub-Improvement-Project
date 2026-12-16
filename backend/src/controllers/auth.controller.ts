@@ -1,8 +1,10 @@
+
 import type { Request, Response } from "express";
 import {
   loginUser,
   registerUser,
 } from "../services/auth.service.js";
+import logger from "../logger.js";
 
 export async function register(
   req: Request,
@@ -49,7 +51,14 @@ export async function register(
       return;
     }
 
-    console.error(error);
+    logger.error("User registration error", {
+      errorMessage: error instanceof Error
+        ? error.message
+        : String(error),
+      stack: error instanceof Error
+        ? error.stack
+        : "Stack trace unavailable"
+    });
 
     res.status(500).json({
       success: false,
@@ -94,7 +103,14 @@ export async function login(
       return;
     }
 
-    console.error(error);
+    logger.error("User login error", {
+      errorMessage: error instanceof Error
+        ? error.message
+        : String(error),
+      stack: error instanceof Error
+        ? error.stack
+        : "Stack trace unavailable"
+    });
 
     res.status(500).json({
       success: false,

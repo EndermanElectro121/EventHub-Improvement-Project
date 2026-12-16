@@ -1,3 +1,4 @@
+
 import type { Response } from "express";
 import type { AuthRequest } from "../middleware/auth.middleware.js";
 import {
@@ -5,6 +6,7 @@ import {
   getUserCalendars,
   type CalendarLocationMode,
 } from "../services/calendar.service.js";
+import logger from "../logger.js";
 
 function getAuthenticatedUserId(req: AuthRequest): string | null {
   const extendedRequest = req as AuthRequest & {
@@ -42,7 +44,14 @@ export async function getAll(
       calendars,
     });
   } catch (error) {
-    console.error("[GET CALENDARS ERROR]", error);
+    logger.error("Get calendars error", {
+      errorMessage: error instanceof Error
+        ? error.message
+        : String(error),
+      stack: error instanceof Error
+        ? error.stack
+        : "Stack trace unavailable"
+    });
 
     res.status(500).json({
       success: false,
@@ -110,7 +119,14 @@ export async function create(
       calendar,
     });
   } catch (error) {
-    console.error("[CREATE CALENDAR ERROR]", error);
+    logger.error("Create calendar error", {
+      errorMessage: error instanceof Error
+        ? error.message
+        : String(error),
+      stack: error instanceof Error
+        ? error.stack
+        : "Stack trace unavailable"
+    });
 
     res.status(500).json({
       success: false,

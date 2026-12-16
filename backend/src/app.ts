@@ -8,7 +8,17 @@ import reviewRoutes from "./routes/review.routes.js";
 import calendarRoutes from "./routes/calendar.routes.js";
 import { errorMiddleware } from "./middleware/error.middleware.js";
 import userRoutes from "./routes/users.routes.js";
+import logger from "./logger.js";
 const app = express();
+app.use((req, _res, next) => {
+  logger.info("HTTP request", {
+    method: req.method,
+    url: req.originalUrl,
+    ip: req.ip
+  });
+
+  next();
+});
 app.use(
   cors({
     origin: [

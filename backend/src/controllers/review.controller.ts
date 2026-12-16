@@ -1,3 +1,4 @@
+
 import type { Response } from "express";
 import type { AuthRequest } from "../middleware/auth.middleware.js";
 
@@ -7,9 +8,25 @@ import {
   getEventReviews,
 } from "../services/review.service.js";
 
+import logger from "../logger.js";
+
 function getIdParam(req: AuthRequest): string | null {
   const id = req.params.id;
   return typeof id === "string" ? id : null;
+}
+
+function logReviewError(
+  context: string,
+  error: unknown
+): void {
+  logger.error(context, {
+    errorMessage: error instanceof Error
+      ? error.message
+      : String(error),
+    stack: error instanceof Error
+      ? error.stack
+      : "Stack trace unavailable"
+  });
 }
 
 export async function create(
@@ -101,7 +118,7 @@ export async function create(
       }
     }
 
-    console.error(error);
+    logReviewError("Create review error", error);
 
     res.status(500).json({
       success: false,
@@ -143,7 +160,7 @@ export async function getAll(
       return;
     }
 
-    console.error(error);
+    logReviewError("Get event reviews error", error);
 
     res.status(500).json({
       success: false,
@@ -196,7 +213,7 @@ export async function remove(
       return;
     }
 
-    console.error(error);
+    logReviewError("Delete review error", error);
 
     res.status(500).json({
       success: false,
@@ -204,4 +221,3 @@ export async function remove(
     });
   }
 }
-

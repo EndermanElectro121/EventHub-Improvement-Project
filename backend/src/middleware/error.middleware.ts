@@ -5,15 +5,25 @@ import type {
   Response,
 } from "express";
 
+import logger from "../logger.js";
+
 export function errorMiddleware(
   error: unknown,
   _req: Request,
   res: Response,
-  // Express requires four parameters for error middleware.
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _next: NextFunction
 ): void {
-  console.error("[ERROR]", error);
+  if (error instanceof Error) {
+    logger.error("API error", {
+      errorMessage: error.message,
+      stack: error.stack
+    });
+  } else {
+    logger.error("API error", {
+      errorMessage: String(error),
+      stack: "Stack trace unavailable"
+    });
+  }
 
   res.status(500).json({
     success: false,

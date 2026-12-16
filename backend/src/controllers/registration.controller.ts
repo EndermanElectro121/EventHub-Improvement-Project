@@ -1,3 +1,4 @@
+
 import type { Response } from "express";
 import type { AuthRequest } from "../middleware/auth.middleware.js";
 
@@ -6,6 +7,22 @@ import {
   getEventRegistrations,
   registerForEvent,
 } from "../services/registration.service.js";
+
+import logger from "../logger.js";
+
+function logRegistrationError(
+  context: string,
+  error: unknown
+): void {
+  logger.error(context, {
+    errorMessage: error instanceof Error
+      ? error.message
+      : String(error),
+    stack: error instanceof Error
+      ? error.stack
+      : "Stack trace unavailable"
+  });
+}
 
 function getIdParam(req: AuthRequest): string | null {
   const id = req.params.id;
@@ -93,7 +110,7 @@ export async function register(
       }
     }
 
-    console.error(error);
+    logRegistrationError("Event registration error", error);
 
     res.status(500).json({
       success: false,
@@ -153,7 +170,7 @@ export async function getParticipants(
       }
     }
 
-    console.error(error);
+    logRegistrationError("Get event participants error", error);
 
     res.status(500).json({
       success: false,
@@ -206,7 +223,7 @@ export async function cancel(
       return;
     }
 
-    console.error(error);
+    logRegistrationError("Cancel registration error", error);
 
     res.status(500).json({
       success: false,
