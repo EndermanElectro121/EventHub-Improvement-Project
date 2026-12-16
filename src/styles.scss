@@ -12843,3 +12843,34 @@ body {
     right: 8px !important;
   }
 }
+/* Pixel 9 — исправление отображения кнопки
+   «Зберегти подію» на странице создания события */
+@media (width: 412px) and (height: 915px) and (hover: none) and (pointer: coarse) {
+
+  #create-page {
+    height: auto !important;
+    min-height: 100dvh !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #create-page .create-page-content {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #create-page button {
+    flex-shrink: 0 !important;
+  }
+
+  #create-page .save-event-button {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    flex-shrink: 0 !important;
+    margin-bottom: 24px !important;
+  }
+}
