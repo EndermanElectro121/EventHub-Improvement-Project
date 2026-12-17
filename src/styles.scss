@@ -12874,3 +12874,22 @@ body {
     margin-bottom: 24px !important;
   }
 }
+@media screen and (max-width: 768px) {
+  #create-page .date-fields .date-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.75fr) minmax(110px, 1fr) !important;
+    gap: 0 !important;
+  }
+
+  #create-page .date-row > .date-shell {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  #create-page .date-row > .time-shell {
+    min-width: 110px !important;
+    width: 100% !important;
+  }
+}
+
+
