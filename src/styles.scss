@@ -12891,5 +12891,485 @@ body {
     width: 100% !important;
   }
 }
+/* =========================================
+   MOBILE HEADER — FIX ACCOUNT ICON
+========================================= */
+
+@media screen and (max-width: 760px) {
+
+  .topbar {
+    overflow: visible !important;
+  }
+
+  .topbar-right {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+    overflow: visible !important;
+  }
+
+  .topbar .create-top-btn {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    white-space: nowrap !important;
+  }
+
+  .topbar .notification-wrapper,
+  .topbar .profile-menu-wrapper {
+    display: flex !important;
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+  }
+
+  .topbar .icon-btn-notification-btn,
+  .topbar .profile-btn {
+    display: flex !important;
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+  }
+
+  .topbar .profile-btn {
+    border-radius: 50% !important;
+  }
+}
+/* Компактная кнопка создания события на телефонах */
+@media screen and (max-width: 760px) {
+  .topbar .create-top-btn {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 180px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    white-space: nowrap !important;
+  }
+
+  .topbar-right {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .topbar .profile-menu-wrapper {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    visibility: visible !important;
+  }
+}
+/* =========================================
+   NOTIFICATIONS AND ACCOUNT MENUS
+   POSITIONED UNDER THEIR OWN ICONS
+========================================= */
+
+/* Общие настройки обёрток */
+.topbar .notification-wrapper,
+.topbar .profile-menu-wrapper {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+/* Окно уведомлений */
+.topbar .notifications-panel {
+  position: absolute !important;
+  top: calc(100% + 12px) !important;
+  left: auto !important;
+  right: 0 !important;
+  width: min(360px, calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: min(520px, calc(100dvh - 100px)) !important;
+  overflow-y: auto !important;
+  z-index: 10000 !important;
+}
+
+/* Окно аккаунта */
+.topbar .profile-menu-wrapper .account-menu {
+  position: absolute !important;
+  top: calc(100% + 12px) !important;
+  left: auto !important;
+  right: 0 !important;
+  width: min(320px, calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: min(520px, calc(100dvh - 100px)) !important;
+  overflow-y: auto !important;
+  z-index: 10001 !important;
+}
+/* =========================================
+   EVENTHUB — FINAL HEADER MENU POSITIONING
+   Override previous responsive menu rules
+========================================= */
+
+/* Обёртки иконок */
+.topbar .notification-wrapper,
+.topbar .profile-menu-wrapper {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+}
+
+/* Общая геометрия окон */
+.topbar #notificationsPanel,
+.topbar .profile-menu-wrapper .account-menu {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  bottom: auto !important;
+  right: 0 !important;
+  left: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  max-height: min(520px, calc(100dvh - 100px)) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  z-index: 10000 !important;
+}
+
+/* Окно уведомлений */
+.topbar #notificationsPanel {
+  width: min(340px, calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+}
+
+/* Окно аккаунта */
+.topbar .profile-menu-wrapper .account-menu {
+  width: min(300px, calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+}
+
+/* Телефоны */
+@media screen and (max-width: 600px) {
+  .topbar #notificationsPanel {
+    width: min(320px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+
+  .topbar .profile-menu-wrapper .account-menu {
+    width: min(280px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+}
+
+/* Планшеты */
+@media screen and (min-width: 601px) and (max-width: 1100px) {
+  .topbar #notificationsPanel {
+    width: min(320px, calc(100vw - 24px)) !important;
+  }
+
+  .topbar .profile-menu-wrapper .account-menu {
+    width: min(300px, calc(100vw - 24px)) !important;
+  }
+}
+/* =========================================
+   EVENTHUB — HEADER DROPDOWN FINAL FIX
+========================================= */
+
+/* Родительские контейнеры иконок */
+.topbar .notification-wrapper,
+.topbar .profile-menu-wrapper {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+}
+
+/* Общие параметры окон */
+.topbar .notification-wrapper #notificationsPanel,
+.topbar .profile-menu-wrapper .account-menu {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  bottom: auto !important;
+  right: 0 !important;
+  left: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  max-height: calc(100dvh - 100px) !important;
+  z-index: 99999 !important;
+}
+
+/* Уведомления */
+.topbar .notification-wrapper #notificationsPanel {
+  width: 340px !important;
+  max-width: calc(100vw - 24px) !important;
+}
+
+/* Аккаунт */
+.topbar .profile-menu-wrapper .account-menu {
+  width: 300px !important;
+  max-width: calc(100vw - 24px) !important;
+}
+
+/* Телефоны */
+@media (max-width: 600px) {
+  .topbar .notification-wrapper #notificationsPanel {
+    width: 300px !important;
+  }
+
+  .topbar .profile-menu-wrapper .account-menu {
+    width: 280px !important;
+  }
+}
+
+/* Планшеты */
+@media (min-width: 601px) and (max-width: 1100px) {
+  .topbar .notification-wrapper #notificationsPanel {
+    width: 320px !important;
+  }
+
+  .topbar .profile-menu-wrapper .account-menu {
+    width: 300px !important;
+  }
+}
+/* =========================================
+   DROPDOWN MENUS — ALIGN LEFT EDGE TO ICON
+========================================= */
+
+.topbar .notification-wrapper,
+.topbar .profile-menu-wrapper {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+/* Окно уведомлений — под колокольчиком */
+.topbar .notification-wrapper #notificationsPanel {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  left: 0 !important;
+  right: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  width: 300px !important;
+  max-width: calc(100vw - 24px) !important;
+  z-index: 99999 !important;
+}
+
+/* Окно аккаунта — под иконкой аккаунта */
+.topbar .profile-menu-wrapper .account-menu {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  left: 0 !important;
+  right: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  width: 280px !important;
+  max-width: calc(100vw - 24px) !important;
+  z-index: 100000 !important;
+}
+/* =========================================
+   DROPDOWN MENUS — CENTERED UNDER ICONS
+========================================= */
+
+.topbar .notification-wrapper,
+.topbar .profile-menu-wrapper {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+/* Уведомления */
+.topbar .notification-wrapper #notificationsPanel {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: 300px !important;
+  max-width: calc(100vw - 24px) !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  z-index: 99999 !important;
+}
+
+/* Данные аккаунта */
+.topbar .profile-menu-wrapper .account-menu {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: 280px !important;
+  max-width: calc(100vw - 24px) !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  z-index: 100000 !important;
+}
+
+/* Не допускаем выхода за высоту экрана */
+.topbar #notificationsPanel,
+.topbar .account-menu {
+  max-height: calc(100dvh - 100px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+/* =========================================
+   NEST HUB MAX + LAPTOP
+   MENUS ALIGNED UNDER THEIR ICONS
+========================================= */
+
+@media screen and (min-width: 1025px) {
+
+  .topbar,
+  .topbar-right,
+  .topbar .notification-wrapper,
+  .topbar .profile-menu-wrapper {
+    overflow: visible !important;
+  }
+
+  .topbar .notification-wrapper,
+  .topbar .profile-menu-wrapper {
+    position: relative !important;
+  }
+
+  /* Уведомления — под колокольчиком */
+  .topbar .notification-wrapper #notificationsPanel {
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    right: 0 !important;
+    left: auto !important;
+    transform: none !important;
+    width: 300px !important;
+    max-width: min(300px, calc(100vw - 24px)) !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    max-height: calc(100dvh - 100px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    z-index: 10000 !important;
+  }
+
+  /* Аккаунт — под иконкой смайлика */
+  .topbar .profile-menu-wrapper .account-menu {
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    right: 0 !important;
+    left: auto !important;
+    transform: none !important;
+    width: 280px !important;
+    max-width: min(280px, calc(100vw - 24px)) !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    max-height: calc(100dvh - 100px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    z-index: 10001 !important;
+  }
+}
+/* =========================================
+   IPAD PRO 13 — SAME MENU POSITION AS TABLETS
+========================================= */
+
+@media screen and (min-width: 1025px) and (max-width: 1100px) {
+
+  .topbar .notification-wrapper,
+  .topbar .profile-menu-wrapper {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  /* Уведомления — по центру под колокольчиком */
+  .topbar .notification-wrapper #notificationsPanel {
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: 320px !important;
+    max-width: calc(100vw - 24px) !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    max-height: calc(100dvh - 100px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    z-index: 10000 !important;
+  }
+
+  /* Аккаунт — по центру под смайликом */
+  .topbar .profile-menu-wrapper .account-menu {
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: 300px !important;
+    max-width: calc(100vw - 24px) !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    max-height: calc(100dvh - 100px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    z-index: 10001 !important;
+  }
+}
+/* =========================================
+   JIOPHONE 2 — COMPACT DROPDOWN POSITIONING
+========================================= */
+
+@media screen and (max-width: 320px) {
+
+  .topbar .notification-wrapper,
+  .topbar .profile-menu-wrapper {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  /* Уведомления */
+  .topbar .notification-wrapper #notificationsPanel {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    left: auto !important;
+    right: 0 !important;
+    transform: none !important;
+    width: 220px !important;
+    max-width: calc(100vw - 16px) !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    max-height: calc(100dvh - 90px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    z-index: 10000 !important;
+  }
+
+  /* Данные аккаунта */
+  .topbar .profile-menu-wrapper .account-menu {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    left: auto !important;
+    right: 0 !important;
+    transform: none !important;
+    width: 210px !important;
+    max-width: calc(100vw - 16px) !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    max-height: calc(100dvh - 90px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    z-index: 10001 !important;
+  }
+}
+
 
 
