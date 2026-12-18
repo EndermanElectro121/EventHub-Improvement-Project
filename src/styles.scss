@@ -13373,3 +13373,760 @@ body {
 
 
 
+
+
+
+
+
+
+
+/* =========================================
+   EVENTHUB — DATE & TIME
+   ADAPTIVE LAYOUT FOR ALL DEVICES
+========================================= */
+
+@media screen and (max-width: 1280px) {
+
+  /* Карточка */
+  #create-page .date-card {
+    display: grid !important;
+    grid-template-columns: 22px 68px minmax(0, 1fr) !important;
+    align-items: center !important;
+    column-gap: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Линия и точки */
+  #create-page .date-card .timeline {
+    display: block !important;
+    position: relative !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 22px !important;
+    min-width: 22px !important;
+    height: 96px !important;
+    min-height: 96px !important;
+    align-self: center !important;
+  }
+
+  #create-page .date-card .timeline-dot {
+    display: block !important;
+    position: absolute !important;
+    left: 3px !important;
+    z-index: 2 !important;
+  }
+
+  #create-page .date-card .timeline-dot.filled {
+    top: 5px !important;
+  }
+
+  #create-page .date-card .timeline-dot:last-child {
+    bottom: 5px !important;
+  }
+
+  #create-page .date-card .timeline-line {
+    display: block !important;
+    position: absolute !important;
+    left: 10px !important;
+    top: 18px !important;
+    bottom: 18px !important;
+    height: auto !important;
+  }
+
+  /* Подписи Початок / Кінець */
+  #create-page .date-card .date-labels {
+    display: grid !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    grid-template-rows: 44px 44px !important;
+    gap: 8px !important;
+    align-items: center !important;
+    width: 68px !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    font-size: 13px !important;
+  }
+
+  /* Контейнер полей */
+  #create-page .date-card .date-fields {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Дата и время в одной строке */
+  #create-page .date-card .date-fields .date-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 120px !important;
+    align-items: center !important;
+    column-gap: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 0 8px 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Обе оболочки */
+  #create-page .date-card .date-row > .datetime-input-shell {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: none !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Границы полей */
+  #create-page .date-card .date-row > .date-shell {
+    border-radius: 9px 0 0 9px !important;
+    overflow: hidden !important;
+  }
+
+  #create-page .date-card .date-row > .time-shell {
+    width: 120px !important;
+    min-width: 120px !important;
+    max-width: 120px !important;
+    border-radius: 0 9px 9px 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Поле даты */
+  #create-page .date-card .date-row .date-input {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 23px 0 5px !important;
+    box-sizing: border-box !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Поле времени */
+  #create-page .date-card .date-row .time-input {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-inline-size: 0 !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 18px 0 4px !important;
+    box-sizing: border-box !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Жирная дата */
+  #create-page .date-card .date-input::-webkit-datetime-edit {
+    font-weight: 700 !important;
+  }
+
+  /* Жирное время */
+  #create-page .date-card .time-input::-webkit-datetime-edit {
+    font-weight: 700 !important;
+  }
+
+  /* Иконка календаря */
+  #create-page .date-card .date-shell .mobile-datetime-icon {
+    position: absolute !important;
+    left: auto !important;
+    right: 5px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 3 !important;
+  }
+
+  /* Подсказка даты */
+  #create-page .date-card .date-shell .mobile-datetime-placeholder {
+    position: absolute !important;
+    left: 5px !important;
+    right: 23px !important;
+    max-width: calc(100% - 28px) !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Иконка часов */
+  #create-page .date-card .time-shell .mobile-datetime-icon {
+    display: flex !important;
+    position: absolute !important;
+    left: auto !important;
+    right: 3px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 14px !important;
+    height: 14px !important;
+    z-index: 3 !important;
+  }
+
+  /* Подсказка времени */
+  #create-page .date-card .time-shell .mobile-datetime-placeholder {
+    position: absolute !important;
+    left: 4px !important;
+    right: 18px !important;
+    max-width: calc(100% - 22px) !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    box-sizing: border-box !important;
+  }
+}
+/* =========================================
+   EVENTHUB — DATE FIX: MOTO G4 / JIOPHONE 2
+========================================= */
+
+@media screen and (max-width: 360px) {
+
+  #create-page .date-card .date-fields .date-row {
+    grid-template-columns: minmax(0, 1fr) 115px !important;
+  }
+
+  #create-page .date-card .date-row > .time-shell {
+    width: 115px !important;
+    min-width: 115px !important;
+    max-width: 115px !important;
+  }
+
+  /* Поле даты */
+  #create-page .date-card .date-row .date-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 16px !important;
+    padding-left: 4px !important;
+    padding-right: 18px !important;
+  }
+
+  #create-page .date-card .date-shell .mobile-datetime-placeholder {
+    left: 4px !important;
+    right: 18px !important;
+    max-width: calc(100% - 22px) !important;
+    font-size: 16px !important;
+  }
+
+  /* Поле времени */
+  #create-page .date-card .date-row .time-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 16px !important;
+    padding: 0 18px 0 5px !important;
+  }
+
+  #create-page .date-card .time-shell .mobile-datetime-placeholder {
+    left: 5px !important;
+    right: 18px !important;
+    max-width: calc(100% - 23px) !important;
+    font-size: 16px !important;
+  }
+}
+/* =========================================
+   EVENTHUB — DATE 50% / TIME 40%
+   FULL TIME VALUE VISIBILITY
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+  #create-page .date-card,
+  #create-page .date-card .date-fields {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #create-page .date-card .date-fields .date-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 50%) minmax(0, 40%) !important;
+    column-gap: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ПОЛЕ ДАТЫ */
+  #create-page .date-card .date-row > .date-shell {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  #create-page .date-card .date-row .date-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 25px 0 5px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+  }
+
+  #create-page .date-card .date-shell .mobile-datetime-placeholder {
+    left: 5px !important;
+    right: 25px !important;
+    max-width: calc(100% - 30px) !important;
+    white-space: nowrap !important;
+    font-size: 16px !important;
+  }
+
+  #create-page .date-card .date-shell .mobile-datetime-icon {
+    right: 4px !important;
+    z-index: 3 !important;
+  }
+
+  /* ПОЛЕ ВРЕМЕНИ */
+  #create-page .date-card .date-row > .time-shell {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  #create-page .date-card .date-row .time-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 5px 0 2px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.3px !important;
+  }
+
+  #create-page .date-card .time-shell .mobile-datetime-placeholder {
+    left: 2px !important;
+    right: 12px !important;
+    max-width: calc(100% - 14px) !important;
+    white-space: nowrap !important;
+    font-size: 16px !important;
+  }
+
+  #create-page .date-card .time-shell .mobile-datetime-icon {
+    display: flex !important;
+    position: absolute !important;
+    right: 3px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 14px !important;
+    height: 14px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 5 !important;
+  }
+
+  /* ВЫБРАННЫЕ ЗНАЧЕНИЯ */
+  #create-page .date-card .date-input::-webkit-datetime-edit,
+  #create-page .date-card .time-input::-webkit-datetime-edit {
+    font-weight: 700 !important;
+  }
+}
+/* =========================================
+   EVENTHUB — MOTO G4
+   DATE & TIME WIDTH OPTIMIZATION
+========================================= */
+
+@media screen and (max-width: 360px) {
+
+  #create-page .date-card .date-fields .date-row {
+    grid-template-columns: minmax(0, 123px) minmax(0, 103px) !important;
+    column-gap: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ДАТА */
+  #create-page .date-card .date-row > .date-shell {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 123px !important;
+    overflow: hidden !important;
+  }
+
+  #create-page .date-card .date-row .date-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 29px 0 5px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: normal !important;
+  }
+
+  #create-page .date-card .date-shell .mobile-datetime-placeholder {
+    left: 5px !important;
+    right: 29px !important;
+    max-width: calc(100% - 34px) !important;
+    white-space: nowrap !important;
+    font-size: 16px !important;
+  }
+
+  #create-page .date-card .date-shell .mobile-datetime-icon {
+    right: 3px !important;
+  }
+
+  /* ВРЕМЯ */
+  #create-page .date-card .date-row > .time-shell {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 103px !important;
+    overflow: hidden !important;
+  }
+
+  #create-page .date-card .date-row .time-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 5px 0 2px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: normal !important;
+  }
+
+  #create-page .date-card .time-shell .mobile-datetime-placeholder {
+    left: 2px !important;
+    right: 5px !important;
+    max-width: calc(100% - 7px) !important;
+    white-space: nowrap !important;
+    font-size: 16px !important;
+  }
+
+  #create-page .date-card .time-shell .mobile-datetime-icon {
+    right: 3px !important;
+    width: 13px !important;
+    height: 13px !important;
+  }
+}
+/* =========================================
+   EVENTHUB — IPHONE SE
+   DATE 51% / TIME 45%
+   FULL TIME VALUE VISIBILITY
+========================================= */
+
+@media screen and (min-width: 361px) and (max-width: 375px) {
+
+  #create-page .date-card .date-fields .date-row {
+    grid-template-columns: minmax(0, 50%) minmax(0, 46%) !important;
+    column-gap: 0 !important;
+  }
+
+  /* TIME BLOCK */
+  #create-page .date-card .date-row > .time-shell {
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* TIME INPUT */
+  #create-page .date-card .date-row .time-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: -1.7px !important;
+  }
+
+  /* BROWSER TIME TEXT */
+  #create-page .date-card .date-row .time-input::-webkit-datetime-edit {
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: -1.7px !important;
+  }
+
+  #create-page .date-card .date-row .time-input::-webkit-datetime-edit-fields-wrapper {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #create-page .date-card .date-row .time-input::-webkit-datetime-edit-hour-field,
+  #create-page .date-card .date-row .time-input::-webkit-datetime-edit-minute-field {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* TIME ICON */
+  #create-page .date-card .time-shell .mobile-datetime-icon {
+    right: 2px !important;
+  }
+  #create-page .date-card .date-row .time-input::-webkit-datetime-edit-text {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #create-page .date-card .date-row .time-input::-webkit-datetime-edit-hour-field,
+  #create-page .date-card .date-row .time-input::-webkit-datetime-edit-minute-field {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+/* =========================================
+   EVENTHUB — SAMSUNG GALAXY A55
+   DATE 50% / TIME 40%
+   CONNECTED FIELDS
+========================================= */
+
+@media screen and (width: 360px) and (resolution: 2.25dppx) and (orientation: portrait) {
+
+  #create-page .date-card,
+  #create-page .date-card .date-fields {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #create-page .date-card .date-fields .date-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 52%) minmax(0, 40%) !important;
+    column-gap: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* DATE */
+  #create-page .date-card .date-row > .date-shell {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-right: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* TIME — CONNECTED */
+  #create-page .date-card .date-row > .time-shell {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    border-left: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  /* TIME INPUT */
+  #create-page .date-card .date-row .time-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.8px !important;
+  }
+
+  #create-page .date-card .date-row .time-input::-webkit-datetime-edit {
+    padding: 0 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.8px !important;
+  }
+
+  #create-page .date-card .date-row .time-input::-webkit-datetime-edit-fields-wrapper {
+    padding: 0 !important;
+  }
+
+  /* TIME PLACEHOLDER */
+  #create-page .date-card .time-shell .mobile-datetime-placeholder {
+    left: 1px !important;
+    right: 16px !important;
+    max-width: calc(100% - 17px) !important;
+    white-space: nowrap !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+  }
+
+  /* TIME ICON */
+  #create-page .date-card .time-shell .mobile-datetime-icon {
+    right: 2px !important;
+    width: 13px !important;
+    height: 13px !important;
+  }
+  #create-page .date-card .date-row .date-input {
+    padding-right: 25px !important;
+    padding-left: 5px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px !important;
+  }
+
+  #create-page .date-card .date-shell .mobile-datetime-placeholder {
+    left: 5px !important;
+    right: 25px !important;
+    max-width: calc(100% - 30px) !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+  }
+}
+/* =========================================
+   EVENTHUB — IPHONE SE
+   DATE & TIME TYPOGRAPHY FIX
+========================================= */
+
+@media screen and (min-width: 361px) and (max-width: 376px) {
+
+  #create-page .date-card .date-fields .date-row {
+    grid-template-columns: minmax(0, 49%) minmax(0, 47%) !important;
+    column-gap: 0 !important;
+  }
+
+  /* TIME SHELL */
+  #create-page .date-card .date-row > .time-shell {
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* TIME INPUT */
+  #create-page .date-card .date-row .time-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0 5px 0 3px !important;
+    text-indent: 0 !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.3px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* NATIVE TIME TEXT */
+  #create-page .date-card .date-row .time-input::-webkit-datetime-edit {
+    padding: 0 0 0 3px !important;
+    margin: 0 !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.3px !important;
+  }
+
+  #create-page .date-card .date-row .time-input::-webkit-datetime-edit-fields-wrapper {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* CLOCK ICON */
+  #create-page .date-card .time-shell .mobile-datetime-icon {
+    right: 2px !important;
+  }
+}
+/* =========================================
+   EVENTHUB — DESKTOP DATE/TIME ICON POSITION
+========================================= */
+
+@media screen and (min-width: 1025px) {
+
+  /* CALENDAR ICON */
+  #create-page .date-card .date-input::-webkit-calendar-picker-indicator {
+    transform: translateX(10px) !important;
+    cursor: pointer !important;
+  }
+
+  /* CLOCK ICON */
+  #create-page .date-card .time-input::-webkit-calendar-picker-indicator {
+    transform: translateX(10px) !important;
+    cursor: pointer !important;
+  }
+}
+/* =========================================
+   EVENTHUB — GOOGLE PIXEL
+   NARROW VIEWPORT TARGET
+========================================= */
+
+@media screen and (min-width: 411px) and (max-width: 413px) and (hover: none) and (pointer: coarse) {
+
+  /* DATE & TIME ROW */
+  #create-page .date-card .date-fields .date-row {
+    grid-template-columns: minmax(0, 49%) minmax(0, 37%) !important;
+    column-gap: 0 !important;
+  }
+
+  /* TIME SHELL */
+  #create-page .date-card .date-row > .time-shell {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  /* TIME INPUT */
+  #create-page .date-card .date-row .time-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0 5px 0 3px !important;
+    text-indent: 0 !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.3px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* NATIVE TIME TEXT */
+  #create-page .date-card .date-row .time-input::-webkit-datetime-edit {
+    padding: 0 0 0 3px !important;
+    margin: 0 !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.3px !important;
+  }
+
+  #create-page .date-card .date-row .time-input::-webkit-datetime-edit-fields-wrapper {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* CLOCK ICON */
+  #create-page .date-card .time-shell .mobile-datetime-icon {
+    right: 2px !important;
+  }
+}
+
