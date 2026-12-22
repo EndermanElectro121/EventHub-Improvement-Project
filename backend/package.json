@@ -41,6 +41,7 @@
     "vitest": "^4.1.12"
   },
   "overrides": {
+    "mysql2": "^3.25.0",
     "@prisma/config": {
       "effect": "3.22.1"
     }
